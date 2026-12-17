@@ -1,0 +1,35 @@
+name: Aggiorna widget
+on:
+  schedule:
+    - cron: "*/30 5-22 * * *"   # ogni 30 minuti, circa 6–23 ora di Roma
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: aggiorna-widget
+  cancel-in-progress: false
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Leggi Notion e scrivi data.json e i dati dei widget
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: |
+          node scripts/aggiorna.mjs
+          node scripts/obiettivi.mjs
+          node scripts/sezione3.mjs
+          node scripts/personale.mjs
+      - name: Salva se ci sono novità
+        run: |
+          if git diff --quiet -- data.json obiettivi.json ore.json strumenti.json scadenze.json personale.json; then echo "Niente da salvare"; exit 0; fi
+          git config user.name "widget-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json obiettivi.json ore.json strumenti.json scadenze.json personale.json img
+          git commit -m "Dati del widget $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase -X theirs && git push || (sleep 5 && git pull --rebase -X theirs && git push)

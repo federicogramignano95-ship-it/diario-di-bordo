@@ -1,0 +1,46 @@
+{
+  "vision": [
+    "Raggiungere un'indipendenza economica elevata",
+    "Comprare la casa ad Alghero",
+    "Voglio girare il mondo",
+    "Libero professionista: lavora quando vuoi, guadagna quanto vuoi"
+  ],
+  "obiettivi": [
+    {
+      "nome": "Laurea",
+      "sotto": "avanzamento tesi · 22 apr",
+      "pct": 0,
+      "col": "#ef5a4c"
+    },
+    {
+      "nome": "Vivere da solo a Sassari",
+      "sotto": "0 / 4 passi · 30 giu",
+      "pct": 0,
+      "col": "#f29b38"
+    },
+    {
+      "nome": "Abilitazione da architetto",
+      "sotto": "0 / 4 passi · 31 ago",
+      "pct": 0,
+      "col": "#3d86f7"
+    },
+    {
+      "nome": "Lavoro da architetto",
+      "sotto": "0 / 1500 € al mese · 31 dic",
+      "pct": 0,
+      "col": "#f2b632"
+    },
+    {
+      "nome": "FedeVault",
+      "sotto": "0 / 1000 € al mese · 31 dic",
+      "pct": 0,
+      "col": "#9b6cf0"
+    },
+    {
+      "nome": "Perdere peso",
+      "sotto": "target 70 kg",
+      "pct": 0,
+      "col": "#3cc47c"
+    }
+  ]
+}

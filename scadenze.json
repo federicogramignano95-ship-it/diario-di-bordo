@@ -1,0 +1,16 @@
+{
+  "scadenze": [
+    {
+      "nome": "Pubblicazione template",
+      "data": "2027-01-08",
+      "area": "Notion HQ",
+      "progetto": "Template notion"
+    },
+    {
+      "nome": "Revisione tesi",
+      "data": "2027-01-11",
+      "area": "Architettura",
+      "progetto": "Alghero ephemeral city"
+    }
+  ]
+}

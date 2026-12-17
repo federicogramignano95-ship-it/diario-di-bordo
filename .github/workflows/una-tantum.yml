@@ -1,0 +1,20 @@
+name: Una tantum
+on:
+  workflow_dispatch:
+    inputs:
+      script: { description: "Script in scripts/", required: true }
+      prova: { description: "1 = solo prova, 0 = esegui", required: true, default: "1" }
+permissions:
+  contents: read
+jobs:
+  esegui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          PROVA: ${{ inputs.prova }}
+        run: node "scripts/${{ inputs.script }}"

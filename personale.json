@@ -1,0 +1,869 @@
+{
+ "aggiornato": "2026-12-17T17:57:43.693Z",
+ "vision": [
+  {
+   "id": "435e3aada8e0814baee2e8507633bbcc",
+   "nome": "Comprare la casa ad Alghero",
+   "breve": "Casa ad Alghero",
+   "icona": "home-heart"
+  },
+  {
+   "id": "435e3aada8e081809456c0bb7a912f7a",
+   "nome": "Voglio girare il mondo",
+   "breve": "Girare il mondo",
+   "icona": "world"
+  },
+  {
+   "id": "435e3aada8e081e8998ef9aba9d198de",
+   "nome": "Libero professionista: lavora quando vuoi, guadagna quanto vuoi",
+   "breve": "Libero professionista",
+   "icona": "briefcase"
+  }
+ ],
+ "obiettivi": [
+  {
+   "id": "435e3aada8e08120a23cf8b06926fddb",
+   "nome": "Laurea",
+   "col": "#cf4949",
+   "scadenza": "2027-04-22",
+   "icona": "school",
+   "strategia": "Tesi Alghero Ephemeral City consegnata entro il 15 aprile, laurea il 22 aprile. L'avanzamento è quello delle fasi della tesi.",
+   "url": "435e3aada8e08120a23cf8b06926fddb",
+   "tipo": "fasi",
+   "pct": 0,
+   "sotto": "avanzamento delle fasi della tesi"
+  },
+  {
+   "id": "435e3aada8e0817abb5dfa01ca98aad0",
+   "nome": "Vivere da solo a Sassari",
+   "col": "#6fa3bb",
+   "scadenza": "2027-06-30",
+   "icona": "key",
+   "strategia": "Entro giugno 2027. Passi: 1 budget e zona, 2 casa trovata, 3 contratto firmato, 4 trasloco fatto. Attuale = passi fatti.",
+   "url": "435e3aada8e0817abb5dfa01ca98aad0",
+   "tipo": "passi",
+   "attuale": 0,
+   "target": 4,
+   "passi": [
+    "Budget e zona",
+    "Casa trovata",
+    "Contratto firmato",
+    "Trasloco fatto"
+   ],
+   "pct": 0
+  },
+  {
+   "id": "435e3aada8e0819484a1c884e9edf25f",
+   "nome": "Abilitazione da architetto",
+   "col": "#3b728d",
+   "scadenza": "2027-08-31",
+   "icona": "certificate",
+   "strategia": "Esame di stato entro agosto 2027. Passi: 1 iscrizione, 2 preparazione, 3 prove superate, 4 iscrizione all'Ordine. Attuale = passi fatti.",
+   "url": "435e3aada8e0819484a1c884e9edf25f",
+   "tipo": "passi",
+   "attuale": 0,
+   "target": 4,
+   "passi": [
+    "Iscrizione",
+    "Preparazione",
+    "Prove superate",
+    "Iscrizione all'Ordine"
+   ],
+   "pct": 0
+  },
+  {
+   "id": "435e3aada8e081e7918ad3c011557441",
+   "nome": "Lavoro da architetto",
+   "col": "#b30d64",
+   "scadenza": "2027-12-31",
+   "icona": "briefcase",
+   "strategia": "Un lavoro fisso da architetto che aggiunga 1500 € al mese, dopo laurea e abilitazione. Attuale = stipendio netto mensile.",
+   "url": "435e3aada8e081e7918ad3c011557441",
+   "tipo": "valore",
+   "attuale": 0,
+   "target": 1500,
+   "unita": "€ al mese",
+   "pct": 0
+  },
+  {
+   "id": "435e3aada8e08113bc48fa0dc515851d",
+   "nome": "FedeVault",
+   "col": "#721746",
+   "scadenza": "2027-12-31",
+   "icona": "diamond",
+   "strategia": "Entrata di 1000 € al mese con FedeVault: reselling su Vinted + vendita di template e widget Notion. Attuale = entrate FedeVault dell'ultimo mese (da aggiornare a mano).",
+   "url": "435e3aada8e08113bc48fa0dc515851d",
+   "tipo": "valore",
+   "attuale": 0,
+   "target": 1000,
+   "unita": "€ al mese",
+   "pct": 0
+  },
+  {
+   "id": "435e3aada8e0817bb8a5ecef80c87360",
+   "nome": "Perdere peso",
+   "col": "#e9b838",
+   "scadenza": null,
+   "icona": "scale",
+   "strategia": "Peso obiettivo da fissare (campo Target, in kg). L'avanzamento si calcola dal database Peso: prima misurazione → ultima → target.",
+   "url": "435e3aada8e0817bb8a5ecef80c87360",
+   "tipo": "peso",
+   "attuale": null,
+   "target": 70,
+   "unita": "kg",
+   "pct": 0
+  }
+ ],
+ "crescita": {
+  "pratica": null,
+  "articoli": [
+   {
+    "titolo": "6 regole per farti rispettare al lavoro senza alzare la voce",
+    "link": "https://www.youtube.com/shorts/y7nR0Ob-al8",
+    "data": "2026-12-17",
+    "img": "https://i2.ytimg.com/vi/y7nR0Ob-al8/hqdefault.jpg",
+    "fonte": "EfficaceMente",
+    "tipo": "Video"
+   },
+   {
+    "titolo": "⁠Dimentica i tuoi obiettivi, focalizzati su questo (lo faccio da 20 anni)",
+    "link": "https://www.youtube.com/watch?v=f1h9-yArdqg",
+    "data": "2026-12-17",
+    "img": "https://i3.ytimg.com/vi/f1h9-yArdqg/hqdefault.jpg",
+    "fonte": "EfficaceMente",
+    "tipo": "Video"
+   },
+   {
+    "titolo": "Public speaking: 4 regole per comunicare come un leader | PILL 7",
+    "link": "https://traffic.megaphone.fm/MIPL1697841393.mp3",
+    "data": "2026-12-16",
+    "img": "https://megaphone-images.spotifycdn.com/podcasts/bf870b82-2f3c-11f0-976b-b74c59aef3e3/image/24a3e323a82c90697ab457785a2eea16.png?max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress",
+    "fonte": "Made IT",
+    "tipo": "Podcast"
+   },
+   {
+    "titolo": "La numero uno di Google Italia: come costruire una carriera senza avere paura di ricominciare",
+    "link": "https://traffic.megaphone.fm/MIPL9226908439.mp3",
+    "data": "2026-12-15",
+    "img": "https://megaphone-images.spotifycdn.com/podcasts/951a6b7a-f883-11f1-b122-f3f178609811/image/54df5b6f5ae9bba8ffdc8278c42c69da.jpg?max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress",
+    "fonte": "Made IT",
+    "tipo": "Podcast"
+   },
+   {
+    "titolo": "[Best Of] Perché siamo infelici pur avendo tutto (il paradosso dell’opportunità)",
+    "link": "https://podcasters.spotify.com/pod/show/alice-bush/episodes/Best-Of-Perch-siamo-infelici-pur-avendo-tutto-il-paradosso-dellopportunit-e3lpam1",
+    "data": "2026-07-09",
+    "img": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/25419023/25419023-1783440347622-e0410196bdf98.jpg",
+    "fonte": "Dear Alice",
+    "tipo": "Podcast"
+   },
+   {
+    "titolo": "[Best Of] Perché oggi ci sentiamo sempre più liberi… ma sempre meno appagati",
+    "link": "https://podcasters.spotify.com/pod/show/alice-bush/episodes/Best-Of-Perch-oggi-ci-sentiamo-sempre-pi-liberi-ma-sempre-meno-appagati-e3ldn23",
+    "data": "2026-07-02",
+    "img": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/25419023/25419023-1782721802860-f5874e79eeb07.jpg",
+    "fonte": "Dear Alice",
+    "tipo": "Podcast"
+   },
+   {
+    "titolo": "Donare ti migliora la vita: 5 principi per farlo efficacemente",
+    "link": "https://www.efficacemente.com/felicita/donare-ti-migliora-la-vita-5-principi-per-farlo-efficacemente/",
+    "data": "2025-07-15",
+    "img": null,
+    "fonte": "EfficaceMente",
+    "tipo": "Articolo"
+   }
+  ],
+  "libreria": [
+   {
+    "titolo": "Virginia Gambardella · canale YouTube",
+    "tipo": "Video",
+    "autore": "Virginia Gambardella",
+    "argomenti": [
+     "Crescita personale",
+     "Mentalità imprenditoriale"
+    ],
+    "percorso": "Da iniziare",
+    "link": "https://www.youtube.com/watch?v=svVkYPflGiE",
+    "note": "Da cui partire: «5 regole con cui vivo la mia vita».",
+    "idea": null,
+    "url": "436e3aada8e08117bd26ddae5dacce55"
+   },
+   {
+    "titolo": "Made IT – Storie italiane di successo",
+    "tipo": "Podcast",
+    "autore": "Made IT",
+    "argomenti": [
+     "Mentalità imprenditoriale"
+    ],
+    "percorso": "Da iniziare",
+    "link": null,
+    "note": "Interviste a imprenditori italiani (c'è anche Virginia Gambardella su Qura).",
+    "idea": null,
+    "url": "436e3aada8e08122ad33eb82a93f0042"
+   },
+   {
+    "titolo": "EfficaceMente · newsletter",
+    "tipo": "Newsletter",
+    "autore": "Andrea Giuliodori",
+    "argomenti": [
+     "Crescita personale"
+    ],
+    "percorso": "Da iniziare",
+    "link": "https://efficacemente.substack.com",
+    "note": "Due uscite a settimana su Substack.",
+    "idea": null,
+    "url": "436e3aada8e08126828ac2027db07d1b"
+   },
+   {
+    "titolo": "Dear Alice",
+    "tipo": "Podcast",
+    "autore": "Alice Bush",
+    "argomenti": [
+     "Crescita personale"
+    ],
+    "percorso": "Da iniziare",
+    "link": null,
+    "note": "Nuove puntate il martedì e il venerdì. Da cui partire: «Come FARE le cose che non abbiamo VOGLIA di fare».",
+    "idea": null,
+    "url": "436e3aada8e08153b913dd3c1470c58f"
+   },
+   {
+    "titolo": "Partire leggeri (The Lean Startup)",
+    "tipo": "Libro",
+    "autore": "Eric Ries",
+    "argomenti": [
+     "Mentalità imprenditoriale",
+     "Decisioni"
+    ],
+    "percorso": "Da iniziare",
+    "link": null,
+    "note": "Testare in piccolo prima di investire: perfetto per i template FedeVault.",
+    "idea": null,
+    "url": "436e3aada8e0815da033c22bd3a490da"
+   },
+   {
+    "titolo": "EfficaceMente · canale YouTube",
+    "tipo": "Video",
+    "autore": "Andrea Giuliodori",
+    "argomenti": [
+     "Crescita personale",
+     "Produttività"
+    ],
+    "percorso": "In corso",
+    "link": "https://www.youtube.com/@EfficaceMente",
+    "note": "Metodi e consigli pratici: guardane uno a settimana e scegli un'azione da applicare.",
+    "idea": null,
+    "url": "436e3aada8e08163b41bf831f135413c"
+   },
+   {
+    "titolo": "Professione Startup",
+    "tipo": "Podcast",
+    "autore": "Giulio Gaudiano",
+    "argomenti": [
+     "Mentalità imprenditoriale"
+    ],
+    "percorso": "Da iniziare",
+    "link": null,
+    "note": null,
+    "idea": null,
+    "url": "436e3aada8e0817ca875ce0cec6cb306"
+   },
+   {
+    "titolo": "Decisive",
+    "tipo": "Libro",
+    "autore": "Chip e Dan Heath",
+    "argomenti": [
+     "Decisioni"
+    ],
+    "percorso": "Da iniziare",
+    "link": null,
+    "note": "Un metodo in 4 passi per scelte migliori.",
+    "idea": null,
+    "url": "436e3aada8e081849338c5a9f95d59ba"
+   },
+   {
+    "titolo": "Deep Work",
+    "tipo": "Libro",
+    "autore": "Cal Newport",
+    "argomenti": [
+     "Produttività"
+    ],
+    "percorso": "Da iniziare",
+    "link": null,
+    "note": "Concentrazione profonda: utile per le mattine di tesi.",
+    "idea": null,
+    "url": "436e3aada8e08192a9a5e84fe9422ab1"
+   },
+   {
+    "titolo": "Tressessanta",
+    "tipo": "Podcast",
+    "autore": "Virginia Gambardella",
+    "argomenti": [
+     "Crescita personale"
+    ],
+    "percorso": "Da iniziare",
+    "link": null,
+    "note": "Benessere di mente e corpo, gestione del tempo.",
+    "idea": null,
+    "url": "436e3aada8e081a99f61f892004cbbcf"
+   },
+   {
+    "titolo": "Mindset",
+    "tipo": "Libro",
+    "autore": "Carol Dweck",
+    "argomenti": [
+     "Mentalità imprenditoriale",
+     "Crescita personale"
+    ],
+    "percorso": "Da iniziare",
+    "link": null,
+    "note": "Mentalità fissa e mentalità di crescita.",
+    "idea": null,
+    "url": "436e3aada8e081abbc15ee47cc654331"
+   },
+   {
+    "titolo": "Atomic Habits",
+    "tipo": "Libro",
+    "autore": "James Clear",
+    "argomenti": [
+     "Produttività"
+    ],
+    "percorso": "Da iniziare",
+    "link": null,
+    "note": "Abitudini piccole e costanti: base per la pratica del mese.",
+    "idea": null,
+    "url": "436e3aada8e081bdb730cc0382ef48c9"
+   },
+   {
+    "titolo": "Un anno per rinascere – 365 domande",
+    "tipo": "Libro",
+    "autore": "Virginia Gambardella",
+    "argomenti": [
+     "Crescita personale"
+    ],
+    "percorso": "Da iniziare",
+    "link": null,
+    "note": "Una domanda al giorno: si abbina al diario.",
+    "idea": null,
+    "url": "436e3aada8e081ca9364f4ed78dd76b8"
+   },
+   {
+    "titolo": "Hacktually – Produttività personale",
+    "tipo": "Podcast",
+    "autore": "Gerardo Forliano",
+    "argomenti": [
+     "Produttività",
+     "Mentalità imprenditoriale"
+    ],
+    "percorso": "Da iniziare",
+    "link": null,
+    "note": "I 7 pilastri della produttività personale, dall'ep. 1 «Identità, visione e mindset».",
+    "idea": null,
+    "url": "436e3aada8e081cb8cb8f181441359af"
+   },
+   {
+    "titolo": "Padre ricco padre povero",
+    "tipo": "Libro",
+    "autore": "Robert Kiyosaki",
+    "argomenti": [
+     "Mentalità imprenditoriale",
+     "Business e finanza"
+    ],
+    "percorso": "Da iniziare",
+    "link": null,
+    "note": null,
+    "idea": null,
+    "url": "436e3aada8e081d0a3bdc1733b4f0d7f"
+   },
+   {
+    "titolo": "Pensieri lenti e veloci",
+    "tipo": "Libro",
+    "autore": "Daniel Kahneman",
+    "argomenti": [
+     "Decisioni"
+    ],
+    "percorso": "Da iniziare",
+    "link": null,
+    "note": "Come funzionano (e sbagliano) le nostre decisioni.",
+    "idea": null,
+    "url": "436e3aada8e081d1ad30fd24b540c7cb"
+   },
+   {
+    "titolo": "Thinking in Bets",
+    "tipo": "Libro",
+    "autore": "Annie Duke",
+    "argomenti": [
+     "Decisioni"
+    ],
+    "percorso": "Da iniziare",
+    "link": null,
+    "note": "Decidere con informazioni incomplete, come in una partita a poker.",
+    "idea": null,
+    "url": "436e3aada8e081df81cfea757b24deda"
+   },
+   {
+    "titolo": "La settimana lavorativa di 4 ore",
+    "tipo": "Libro",
+    "autore": "Timothy Ferriss",
+    "argomenti": [
+     "Mentalità imprenditoriale",
+     "Produttività"
+    ],
+    "percorso": "Da iniziare",
+    "link": null,
+    "note": "Legato alla vision «lavora quando vuoi».",
+    "idea": null,
+    "url": "436e3aada8e081e992fed5f43801bf2a"
+   },
+   {
+    "titolo": "Minuti efficaci",
+    "tipo": "Podcast",
+    "autore": "Andrea Giuliodori",
+    "argomenti": [
+     "Crescita personale",
+     "Produttività"
+    ],
+    "percorso": "Da iniziare",
+    "link": null,
+    "note": "Serie audio su Audible.",
+    "idea": null,
+    "url": "436e3aada8e081fb8840e676cb785c02"
+   },
+   {
+    "titolo": "Getting Things Done",
+    "tipo": "Libro",
+    "autore": "David Allen",
+    "argomenti": [
+     "Produttività"
+    ],
+    "percorso": "Da iniziare",
+    "link": null,
+    "note": "Il metodo dietro Inbox, Task e revisione settimanale.",
+    "idea": null,
+    "url": "436e3aada8e081fea503feed5f997565"
+   },
+   {
+    "titolo": "Slow Productivity",
+    "tipo": "Libro",
+    "autore": "Cal Newport",
+    "argomenti": [
+     "Produttività"
+    ],
+    "percorso": "Da iniziare",
+    "link": null,
+    "note": null,
+    "idea": null,
+    "url": "436e3aada8e081fea788f1a474610dab"
+   }
+  ]
+ },
+ "peso": {
+  "misure": [],
+  "target": 70,
+  "scadenza": null
+ },
+ "viaggi": {
+  "casa": {
+   "nome": "Porto Torres",
+   "lat": 40.8346,
+   "lon": 8.3995
+  },
+  "luoghi": [
+   {
+    "nome": "Milano",
+    "paese": "Italy",
+    "stato": "Visited",
+    "lat": 45.4642,
+    "lon": 9.19,
+    "periodo": "varie volte",
+    "desiderio": null,
+    "note": null,
+    "periodo_migliore": null,
+    "durata": null,
+    "vedere": null,
+    "fare": null,
+    "itinerario": null,
+    "idee": null,
+    "da": null,
+    "url": "https://www.notion.so/435e3aada8e0810dac65eb189c85b0a0"
+   },
+   {
+    "nome": "Barcellona",
+    "paese": "Spain",
+    "stato": "Visited",
+    "lat": 41.3874,
+    "lon": 2.1686,
+    "periodo": "2018",
+    "desiderio": null,
+    "note": null,
+    "periodo_migliore": null,
+    "durata": null,
+    "vedere": null,
+    "fare": null,
+    "itinerario": null,
+    "idee": null,
+    "da": null,
+    "url": "https://www.notion.so/435e3aada8e08124a895f39b192f5b72"
+   },
+   {
+    "nome": "Bogotà",
+    "paese": "Colombia",
+    "stato": "Visited",
+    "lat": 4.711,
+    "lon": -74.0721,
+    "periodo": "2022",
+    "desiderio": null,
+    "note": null,
+    "periodo_migliore": null,
+    "durata": null,
+    "vedere": null,
+    "fare": null,
+    "itinerario": null,
+    "idee": null,
+    "da": null,
+    "url": "https://www.notion.so/435e3aada8e08135a59bc9d235ef64fa"
+   },
+   {
+    "nome": "Azzorre",
+    "paese": "Portugal",
+    "stato": "To Visit",
+    "lat": 37.7412,
+    "lon": -25.6756,
+    "periodo": null,
+    "desiderio": "Sogno",
+    "note": null,
+    "periodo_migliore": "maggio–settembre",
+    "durata": "7–10 giorni",
+    "vedere": "Sete Cidades · Lagoa do Fogo · Furnas e il parco Terra Nostra · Isola di Pico e i vigneti UNESCO · Faial",
+    "fare": "Whale watching · Terme naturali a Furnas · Trekking sui crateri · Cozido cotto nel vulcano",
+    "itinerario": "G1-4 São Miguel: Sete Cidades, Lagoa do Fogo, Furnas; G5-6 Pico: vulcano e vigneti; G7 Faial e Horta",
+    "idee": null,
+    "da": null,
+    "url": "https://www.notion.so/435e3aada8e08137baf9fbb437282417"
+   },
+   {
+    "nome": "Scozia e Highlands",
+    "paese": "United Kingdom",
+    "stato": "To Visit",
+    "lat": 57.12,
+    "lon": -4.71,
+    "periodo": null,
+    "desiderio": "Sogno",
+    "note": "Soprattutto le Highlands",
+    "periodo_migliore": "maggio–settembre",
+    "durata": "8–10 giorni in auto",
+    "vedere": "Edimburgo · Glencoe · Glenfinnan Viaduct · Isola di Skye (Old Man of Storr, Quiraing) · Eilean Donan · Loch Ness e Urquhart Castle · Cairngorms",
+    "fare": "Road trip nelle Highlands · Trekking a Skye e Glencoe · Treno a vapore Jacobite · Visita a una distilleria di whisky",
+    "itinerario": "G1-2 Edimburgo; G3 Glencoe; G4 Fort William e Glenfinnan; G5-6 Isola di Skye; G7 Eilean Donan e Loch Ness; G8 Inverness; G9 Cairngorms; G10 rientro a Edimburgo",
+    "idee": null,
+    "da": null,
+    "url": "https://www.notion.so/435e3aada8e0814ebb62fcc19a94a11f"
+   },
+   {
+    "nome": "Copenaghen",
+    "paese": "Denmark",
+    "stato": "Visited",
+    "lat": 55.6761,
+    "lon": 12.5683,
+    "periodo": "2019",
+    "desiderio": null,
+    "note": null,
+    "periodo_migliore": null,
+    "durata": null,
+    "vedere": null,
+    "fare": null,
+    "itinerario": null,
+    "idee": null,
+    "da": null,
+    "url": "https://www.notion.so/435e3aada8e081869d36c5e46e67f91e"
+   },
+   {
+    "nome": "Stati Uniti",
+    "paese": "United States",
+    "stato": "To Visit",
+    "lat": 39.5,
+    "lon": -98.35,
+    "periodo": null,
+    "desiderio": "Sogno",
+    "note": null,
+    "periodo_migliore": "primavera o autunno",
+    "durata": "14–21 giorni",
+    "vedere": "New York · Chicago e la sua architettura · Fallingwater di Frank Lloyd Wright · San Francisco · Yosemite · Grand Canyon · Los Angeles",
+    "fare": "Crociera sul fiume dell'architettura a Chicago · Road trip sulla costa ovest · Parchi nazionali · Musei: MoMA, Guggenheim, Art Institute of Chicago",
+    "itinerario": "G1-5 New York; G6-8 Chicago; G9 volo a San Francisco; G10-11 San Francisco; G12-13 Yosemite; G14-15 Las Vegas e Grand Canyon; G16-18 Los Angeles",
+    "idee": null,
+    "da": null,
+    "url": "https://www.notion.so/435e3aada8e081a0bd46dfc980d510c6"
+   },
+   {
+    "nome": "Venezia",
+    "paese": "Italy",
+    "stato": "Visited",
+    "lat": 45.4408,
+    "lon": 12.3155,
+    "periodo": "varie volte",
+    "desiderio": null,
+    "note": null,
+    "periodo_migliore": null,
+    "durata": null,
+    "vedere": null,
+    "fare": null,
+    "itinerario": null,
+    "idee": null,
+    "da": null,
+    "url": "https://www.notion.so/435e3aada8e081a9a650ed0e7bd2050a"
+   },
+   {
+    "nome": "Copenaghen di nuovo",
+    "paese": "Denmark",
+    "stato": "To Visit",
+    "lat": 55.6761,
+    "lon": 12.5683,
+    "periodo": null,
+    "desiderio": "Ritorno",
+    "note": "Rivederla",
+    "periodo_migliore": "maggio–settembre",
+    "durata": "4 giorni",
+    "vedere": "Nyhavn · Louisiana Museum (Humlebæk) · CopenHill e 8 House di BIG · BLOX, Danish Architecture Centre · Designmuseum Danmark · Christiania",
+    "fare": "Girare in bici come i locali · Bagno nel porto a Islands Brygge · Sauna e street food a Refshaleøen (Reffen) · Discesa con gli sci su CopenHill",
+    "itinerario": "G1 centro, Nyhavn e Strøget; G2 architettura contemporanea: Ørestad, 8 House, CopenHill; G3 Louisiana Museum e costa nord; G4 Christiania, Refshaleøen e bagno nel porto",
+    "idee": null,
+    "da": null,
+    "url": "https://www.notion.so/435e3aada8e081abb446cdd228096549"
+   },
+   {
+    "nome": "Lisbona",
+    "paese": "Portugal",
+    "stato": "Visited",
+    "lat": 38.7223,
+    "lon": -9.1393,
+    "periodo": "2020–2021",
+    "desiderio": null,
+    "note": null,
+    "periodo_migliore": null,
+    "durata": null,
+    "vedere": null,
+    "fare": null,
+    "itinerario": null,
+    "idee": null,
+    "da": null,
+    "url": "https://www.notion.so/435e3aada8e081ae82d5c3f1a50ddd09"
+   },
+   {
+    "nome": "Cammino di Santiago",
+    "paese": "Spain",
+    "stato": "To Visit",
+    "lat": 42.8782,
+    "lon": -8.5448,
+    "periodo": null,
+    "desiderio": "Sogno",
+    "note": "Da solo",
+    "periodo_migliore": "maggio–giugno o settembre",
+    "durata": "Circa 780 km: 30–35 giorni a piedi da Saint-Jean-Pied-de-Port (oppure a tappe, partendo da Pamplona o Logroño)",
+    "vedere": "Passo dei Pirenei e Roncisvalle · Pamplona e la Plaza del Castillo · Puente la Reina · Logroño e Calle Laurel · Cattedrale di Burgos · Le Mesetas · Cattedrale di León · Cruz de Ferro · O Cebreiro · Cattedrale di Santiago de Compostela",
+    "fare": "Credenziale del pellegrino e timbri lungo la via · Notti negli albergue · Pintxos e vino della Rioja a Logroño · Compostela all'arrivo (servono almeno gli ultimi 100 km a piedi)",
+    "itinerario": "Cammino francese: Saint-Jean-Pied-de-Port → Roncisvalle → Pamplona → Puente la Reina → Estella → Logroño → Nájera → Burgos → Mesetas (Frómista, Carrión) → León → Astorga → Ponferrada → O Cebreiro → Sarria → Portomarín → Arzúa → Santiago",
+    "idee": null,
+    "da": null,
+    "url": "https://www.notion.so/435e3aada8e081b494adf96e873b2a62"
+   },
+   {
+    "nome": "Londra",
+    "paese": "United Kingdom",
+    "stato": "Visited",
+    "lat": 51.5072,
+    "lon": -0.1276,
+    "periodo": "2019",
+    "desiderio": null,
+    "note": null,
+    "periodo_migliore": null,
+    "durata": null,
+    "vedere": null,
+    "fare": null,
+    "itinerario": null,
+    "idee": null,
+    "da": null,
+    "url": "https://www.notion.so/435e3aada8e081f1af27e25f096b2ae6"
+   },
+   {
+    "nome": "Madeira",
+    "paese": "Portugal",
+    "stato": "To Visit",
+    "lat": 32.7607,
+    "lon": -16.9595,
+    "periodo": null,
+    "desiderio": "Sogno",
+    "note": null,
+    "periodo_migliore": "tutto l'anno (clima mite)",
+    "durata": "6–7 giorni",
+    "vedere": "Funchal · Pico do Arieiro e Pico Ruivo · Levada do Caldeirão Verde · 25 Fontes · Piscine naturali di Porto Moniz · Ponta de São Lourenço",
+    "fare": "Trekking lungo le levadas · Alba sul Pico do Arieiro · Bagno nelle piscine vulcaniche · Giro in auto della costa nord",
+    "itinerario": "G1 Funchal; G2 alba al Pico do Arieiro e traversata al Pico Ruivo; G3 levadas di Rabaçal e 25 Fontes; G4 Porto Moniz e costa nord; G5 Ponta de São Lourenço; G6 Caldeirão Verde",
+    "idee": null,
+    "da": null,
+    "url": "https://www.notion.so/435e3aada8e081f1bc90d125dae8cfdb"
+   },
+   {
+    "nome": "Zadar",
+    "paese": "Croatia",
+    "stato": "Visited",
+    "lat": 44.1194,
+    "lon": 15.2314,
+    "periodo": "2021",
+    "desiderio": null,
+    "note": null,
+    "periodo_migliore": null,
+    "durata": null,
+    "vedere": null,
+    "fare": null,
+    "itinerario": null,
+    "idee": null,
+    "da": "2021-10-28",
+    "url": "https://www.notion.so/a0475bdefe4349cc906759bfce32c8c6"
+   }
+  ],
+  "link": "https://www.notion.so/f9a79003cd35448bb3b86e71d1229daa"
+ },
+ "link_obiettivi": "https://www.notion.so/42ae3aada8e0812fb7fddcec6b3ae200",
+ "salute": [
+  {
+   "t": "Attività fisica",
+   "d": "2026-12-11",
+   "h": "17:00",
+   "f": "18:00",
+   "fatta": false,
+   "note": null
+  },
+  {
+   "t": "Camminata ",
+   "d": "2026-12-13",
+   "h": "17:00",
+   "f": "18:00",
+   "fatta": false,
+   "note": null
+  },
+  {
+   "t": "Attività fisica",
+   "d": "2026-12-14",
+   "h": "17:00",
+   "f": "18:00",
+   "fatta": false,
+   "note": null
+  },
+  {
+   "t": "Attività fisica",
+   "d": "2026-12-16",
+   "h": "17:00",
+   "f": "18:00",
+   "fatta": false,
+   "note": null
+  },
+  {
+   "t": "Attività fisica",
+   "d": "2026-12-21",
+   "h": "17:00",
+   "f": "18:00",
+   "fatta": false,
+   "note": null
+  },
+  {
+   "t": "Attività fisica",
+   "d": "2026-12-23",
+   "h": "17:00",
+   "f": "18:00",
+   "fatta": false,
+   "note": null
+  },
+  {
+   "t": "Attività fisica",
+   "d": "2026-12-25",
+   "h": "17:00",
+   "f": "18:00",
+   "fatta": false,
+   "note": null
+  },
+  {
+   "t": "Attività fisica",
+   "d": "2026-12-28",
+   "h": "17:00",
+   "f": "18:00",
+   "fatta": false,
+   "note": null
+  },
+  {
+   "t": "Attività fisica",
+   "d": "2026-12-30",
+   "h": "17:00",
+   "f": "18:00",
+   "fatta": false,
+   "note": null
+  },
+  {
+   "t": "Attività fisica",
+   "d": "2027-01-01",
+   "h": "17:00",
+   "f": "18:00",
+   "fatta": false,
+   "note": null
+  },
+  {
+   "t": "Attività fisica",
+   "d": "2027-01-04",
+   "h": "17:00",
+   "f": "18:00",
+   "fatta": false,
+   "note": null
+  },
+  {
+   "t": "Attività fisica",
+   "d": "2027-01-06",
+   "h": "17:00",
+   "f": "18:00",
+   "fatta": false,
+   "note": null
+  },
+  {
+   "t": "Attività fisica",
+   "d": "2027-01-08",
+   "h": "17:00",
+   "f": "18:00",
+   "fatta": false,
+   "note": null
+  },
+  {
+   "t": "Attività fisica",
+   "d": "2027-01-11",
+   "h": "17:00",
+   "f": "18:00",
+   "fatta": false,
+   "note": null
+  },
+  {
+   "t": "Attività fisica",
+   "d": "2027-01-13",
+   "h": "17:00",
+   "f": "18:00",
+   "fatta": false,
+   "note": null
+  },
+  {
+   "t": "Psicologa",
+   "d": "2027-01-14",
+   "h": "10:00",
+   "f": "11:00",
+   "fatta": false,
+   "note": "Seduta a Sassari, 10–11"
+  },
+  {
+   "t": "Attività fisica",
+   "d": "2027-01-15",
+   "h": "17:00",
+   "f": "18:00",
+   "fatta": false,
+   "note": null
+  }
+ ],
+ "link_attivita": "https://www.notion.so/433e3aada8e08129a1c1f9bf2c43e084",
+ "link_risorse": "https://www.notion.so/42ae3aada8e08149a3b0f300d5323470"
+}

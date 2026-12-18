@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-17",
+  "data": "2026-12-18",
   "giornata": {
     "umore": null,
     "energia": null,
@@ -8,35 +8,11 @@
   },
   "attivita": [
     {
-      "inizio": "08:30",
-      "fine": "09:30",
-      "nome": "Morning routine",
+      "inizio": "10:00",
+      "fine": "23:30",
+      "nome": "Laurea Pietro",
       "tipo": "Personale"
-    },
-    {
-      "inizio": "09:30",
-      "fine": "13:00",
-      "nome": "Lavoro tesi",
-      "tipo": "Lavoro"
-    },
-    {
-      "inizio": "14:00",
-      "fine": "18:00",
-      "nome": "Lavoro tesi",
-      "tipo": "Lavoro"
-    },
-    {
-      "inizio": "18:15",
-      "fine": "18:30",
-      "nome": "Modifica Vinted",
-      "tipo": "FedeVault"
-    },
-    {
-      "inizio": "20:45",
-      "fine": "21:00",
-      "nome": "Modifica Vinted",
-      "tipo": "FedeVault"
     }
   ],
-  "aggiornato": "06:31"
+  "aggiornato": "06:29"
 }

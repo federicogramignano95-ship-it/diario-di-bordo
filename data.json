@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-18",
+  "data": "2026-12-19",
   "giornata": {
     "umore": null,
     "energia": null,
@@ -8,11 +8,29 @@
   },
   "attivita": [
     {
-      "inizio": "10:00",
-      "fine": "23:30",
-      "nome": "Laurea Pietro",
+      "inizio": "08:30",
+      "fine": "09:30",
+      "nome": "Morning routine",
+      "tipo": "Personale"
+    },
+    {
+      "inizio": "14:15",
+      "fine": "14:30",
+      "nome": "Modifica Vinted",
+      "tipo": "FedeVault"
+    },
+    {
+      "inizio": "18:15",
+      "fine": "18:30",
+      "nome": "Modifica Vinted",
+      "tipo": "FedeVault"
+    },
+    {
+      "inizio": "18:30",
+      "fine": "00:00",
+      "nome": "Festa laurea Pietro",
       "tipo": "Personale"
     }
   ],
-  "aggiornato": "06:29"
+  "aggiornato": "06:22"
 }

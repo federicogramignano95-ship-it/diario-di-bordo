@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-18T19:16:52.132Z",
+ "aggiornato": "2026-12-19T05:22:06.705Z",
  "vision": [
   {
    "id": "435e3aada8e0814baee2e8507633bbcc",
@@ -117,22 +117,6 @@
  "crescita": {
   "pratica": null,
   "articoli": [
-   {
-    "titolo": "Aspetti la motivazione per iniziare?",
-    "link": "https://www.youtube.com/shorts/G8VgE0Cl3Ng",
-    "data": "2026-12-18",
-    "img": "https://i4.ytimg.com/vi/G8VgE0Cl3Ng/hqdefault.jpg",
-    "fonte": "EfficaceMente",
-    "tipo": "Video"
-   },
-   {
-    "titolo": "6 regole per farti rispettare al lavoro senza alzare la voce",
-    "link": "https://www.youtube.com/shorts/y7nR0Ob-al8",
-    "data": "2026-12-17",
-    "img": "https://i2.ytimg.com/vi/y7nR0Ob-al8/hqdefault.jpg",
-    "fonte": "EfficaceMente",
-    "tipo": "Video"
-   },
    {
     "titolo": "Public speaking: 4 regole per comunicare come un leader | PILL 7",
     "link": "https://traffic.megaphone.fm/MIPL1697841393.mp3",
@@ -727,14 +711,6 @@
  },
  "link_obiettivi": "https://www.notion.so/42ae3aada8e0812fb7fddcec6b3ae200",
  "salute": [
-  {
-   "t": "Attività fisica",
-   "d": "2026-12-11",
-   "h": "17:00",
-   "f": "18:00",
-   "fatta": false,
-   "note": null
-  },
   {
    "t": "Camminata ",
    "d": "2026-12-13",

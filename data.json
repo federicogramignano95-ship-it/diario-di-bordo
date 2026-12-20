@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-19",
+  "data": "2026-12-20",
   "giornata": {
     "umore": null,
     "energia": null,
@@ -26,11 +26,11 @@
       "tipo": "FedeVault"
     },
     {
-      "inizio": "18:30",
-      "fine": "00:00",
-      "nome": "Festa laurea Pietro",
-      "tipo": "Personale"
+      "inizio": "20:45",
+      "fine": "21:00",
+      "nome": "Modifica Vinted",
+      "tipo": "FedeVault"
     }
   ],
-  "aggiornato": "06:22"
+  "aggiornato": "06:23"
 }

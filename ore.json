@@ -1,10 +1,5 @@
 {
   "chiavi": {
-    "arch": {
-      "nome": "Altro studio",
-      "col": "#2bb5c7",
-      "target": null
-    },
     "fv": {
       "nome": "FedeVault",
       "col": "#9b6cf0",
@@ -19,73 +14,6 @@
   "settimane": [
     {
       "etichetta": "Questa",
-      "periodo": "14 dic – 20 dic",
-      "giorni": [
-        {
-          "g": "lun",
-          "parti": {
-            "arch": 8.5,
-            "fv": 1
-          }
-        },
-        {
-          "g": "mar",
-          "parti": {
-            "11ae3aad-a8e0-8014-9a1d-e72b47cf0275": 3.5,
-            "fv": 0.5
-          }
-        },
-        {
-          "g": "mer",
-          "parti": {
-            "11ae3aad-a8e0-8014-9a1d-e72b47cf0275": 3.5,
-            "fv": 0.5
-          }
-        },
-        {
-          "g": "gio",
-          "parti": {
-            "11ae3aad-a8e0-8014-9a1d-e72b47cf0275": 7.5,
-            "fv": 0.5
-          }
-        },
-        {
-          "g": "ven",
-          "parti": {}
-        },
-        {
-          "g": "sab",
-          "parti": {
-            "fv": 0.5
-          }
-        },
-        {
-          "g": "dom",
-          "parti": {
-            "fv": 0.8
-          }
-        }
-      ],
-      "righe": [
-        {
-          "k": "11ae3aad-a8e0-8014-9a1d-e72b47cf0275",
-          "fatte": 14.5,
-          "pianificate": 14.5
-        },
-        {
-          "k": "arch",
-          "fatte": 8.5,
-          "pianificate": 8.5
-        },
-        {
-          "k": "fv",
-          "fatte": 3.8,
-          "pianificate": 3.8
-        }
-      ]
-    },
-    {
-      "etichetta": "Prossima",
       "periodo": "21 dic – 27 dic",
       "giorni": [
         {
@@ -141,11 +69,66 @@
           "k": "fv",
           "fatte": 0,
           "pianificate": 7.3
+        }
+      ]
+    },
+    {
+      "etichetta": "Prossima",
+      "periodo": "28 dic – 3 gen",
+      "giorni": [
+        {
+          "g": "lun",
+          "parti": {
+            "fv": 0.8
+          }
         },
         {
-          "k": "arch",
+          "g": "mar",
+          "parti": {
+            "fv": 0.8
+          }
+        },
+        {
+          "g": "mer",
+          "parti": {
+            "fv": 0.8
+          }
+        },
+        {
+          "g": "gio",
+          "parti": {
+            "fv": 0.8
+          }
+        },
+        {
+          "g": "ven",
+          "parti": {
+            "fv": 0.8
+          }
+        },
+        {
+          "g": "sab",
+          "parti": {
+            "fv": 0.8
+          }
+        },
+        {
+          "g": "dom",
+          "parti": {
+            "fv": 0.8
+          }
+        }
+      ],
+      "righe": [
+        {
+          "k": "11ae3aad-a8e0-8014-9a1d-e72b47cf0275",
           "fatte": 0,
           "pianificate": 0
+        },
+        {
+          "k": "fv",
+          "fatte": 0,
+          "pianificate": 5.3
         }
       ]
     }

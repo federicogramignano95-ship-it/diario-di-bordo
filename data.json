@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-21",
+  "data": "2026-12-22",
   "giornata": {
     "umore": null,
     "energia": null,
@@ -20,18 +20,6 @@
       "tipo": "FedeVault"
     },
     {
-      "inizio": "14:30",
-      "fine": "16:30",
-      "nome": "OS · Strutturare la pagina FedeVault",
-      "tipo": "FedeVault"
-    },
-    {
-      "inizio": "17:00",
-      "fine": "18:00",
-      "nome": "Attività fisica",
-      "tipo": "Salute"
-    },
-    {
       "inizio": "18:15",
       "fine": "18:30",
       "nome": "Modifica Vinted",
@@ -44,5 +32,5 @@
       "tipo": "FedeVault"
     }
   ],
-  "aggiornato": "06:49"
+  "aggiornato": "06:37"
 }

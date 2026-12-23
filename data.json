@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-22",
+  "data": "2026-12-23",
   "giornata": {
     "umore": null,
     "energia": null,
@@ -18,6 +18,12 @@
       "fine": "14:30",
       "nome": "Modifica Vinted",
       "tipo": "FedeVault"
+    },
+    {
+      "inizio": "17:00",
+      "fine": "18:00",
+      "nome": "Attività fisica",
+      "tipo": "Salute"
     },
     {
       "inizio": "18:15",

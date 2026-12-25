@@ -100,8 +100,10 @@ try {
   }).filter((x) => x.nome !== 'Senza portafoglio' || x.n);
   const categorie = [...GRUPPI.map((g) => g[0]), 'Altro'].map((nome) => { const l = variabiliL.filter((m) => gruppoDi(m) === nome); return { nome, importo: r2(l.reduce((a, m) => a + m.importo, 0)), n: l.length, voci: l.map((m) => m.desc) }; });
   const variabili = r2(variabiliL.reduce((a, m) => a + m.importo, 0));
-  // Entrate arrivate sui conti personali (compresi i trasferimenti da Vinted)
-  const entrateL = mov.filter((m) => m.tipo === 'Entrata' && suConti(m) && (diP(m) || m.giro));
+  // Entrate arrivate sui conti personali: comprese le entrate da altri portafogli (es. Vinted → BBVA),
+  // esclusi i giroconti tra conti personali (es. Contanti → BBVA), che spostano soldi già contati
+  const giroEsterno = (m) => mov.some((u) => u.tipo === 'Uscita' && u.giro && u.data === m.data && u.importo === m.importo && !diP(u));
+  const entrateL = mov.filter((m) => m.tipo === 'Entrata' && suConti(m) && (m.giro ? giroEsterno(m) : diP(m)));
   const entrate = r2(entrateL.reduce((a, m) => a + m.importo, 0));
 
   // Previsioni di bilancio del mese

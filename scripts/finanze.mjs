@@ -59,6 +59,7 @@ try { D = JSON.parse(readFileSync('finanze.json', 'utf8')); } catch {}
 try {
   // Conti del portafoglio Personale (solo per informazione: saldo reale)
   const conti = (await query(CONTI)).map((p) => ({ id: pulito(p.id), nome: testo(p.properties['Conto']), saldo: num(p.properties['Saldo']), stato: sel(p.properties['Stato']), pf: rel(p.properties['Portafoglio']) }));
+  const nomeConto = Object.fromEntries(conti.map((c) => [c.id, c.nome]));
   const contiP = conti.filter((c) => c.pf.includes(PERSONALE) && c.stato !== 'Non usato');
   const idsP = new Set(contiP.map((c) => c.id));
   const saldo = r2(contiP.reduce((a, c) => a + c.saldo, 0));
@@ -72,7 +73,7 @@ try {
   const [aP, mP] = meseK.split('-').map(Number);
   const mesePK = mP === 1 ? `${aP - 1}-12` : `${aP}-${String(mP - 1).padStart(2, '0')}`;
   const tutti = (await query(MOVIMENTI, { filter: { property: 'Data', date: { on_or_after: `${mesePK}-01` } } })).map((p) => { const q = p.properties; return {
-    data: (data(q['Data']) || '').slice(0, 10), tipo: sel(q['Tipo']), stato: sel(q['Stato']), importo: num(q['Importo']),
+    id: pulito(p.id), note: testo(q['Note']), data: (data(q['Data']) || '').slice(0, 10), tipo: sel(q['Tipo']), stato: sel(q['Stato']), importo: num(q['Importo']),
     giro: bool(q['Giroconto']), pf: rel(q['Portafoglio']), conto: rel(q['Conto']), sp: rel(q['Spesa programmata']), desc: testo(q['Descrizione']), cat: rel(q['Categoria'])[0] || '', linea: sel(q['Linea']) }; })
     .filter((m) => m.data && m.stato === 'Effettuato');
   const mov = tutti.filter((m) => m.data.startsWith(meseK));
@@ -81,7 +82,7 @@ try {
   const diP = (m) => m.pf.length ? m.pf.includes(PERSONALE) : suConti(m);
   const fissaDi = (m) => fisse.find((f) => m.sp.includes(f.id) || m.desc.toLowerCase().includes(chiave(f.nome)));
   const usciteP = mov.filter((m) => m.tipo === 'Uscita' && !m.giro && (diP(m) || fissaDi(m)));
-  const fisseMese = fisse.map((f) => { const pag = usciteP.find((m) => fissaDi(m) === f); return { nome: f.nome, importo: f.importo, pagata: !!pag, data: pag ? pag.data : f.prossimo }; });
+  const fisseMese = fisse.map((f) => { const pag = usciteP.find((m) => fissaDi(m) === f); return { id: f.id, nome: f.nome, importo: f.importo, pagata: !!pag, data: pag ? pag.data : f.prossimo, mov: pag ? pag.id : null, conto: pag ? (pag.conto || []).map((c) => nomeConto[c]).filter(Boolean).join(', ') : '' }; });
   const fisseTot = r2(fisse.reduce((a, f) => a + f.importo, 0));
   const variabiliL = usciteP.filter((m) => !fissaDi(m));
   let nomiCat = {};
@@ -98,7 +99,8 @@ try {
       categorie: Object.entries(perCat).sort((a, b) => b[1] - a[1]).map(([c, v]) => ({ c, v })),
       voci: l.sort((a, b) => b.data.localeCompare(a.data)).map((m) => ({ desc: m.desc, importo: m.importo, data: m.data })) };
   }).filter((x) => x.nome !== 'Senza portafoglio' || x.n);
-  const categorie = [...GRUPPI.map((g) => g[0]), 'Altro'].map((nome) => { const l = variabiliL.filter((m) => gruppoDi(m) === nome); return { nome, importo: r2(l.reduce((a, m) => a + m.importo, 0)), n: l.length, voci: l.map((m) => m.desc) }; });
+  const voce = (m) => ({ id: m.id, desc: m.desc, importo: m.importo, data: m.data, cat: nomiCat[m.cat] || '', conto: (m.conto || []).map((c) => nomeConto[c]).filter(Boolean).join(', '), pf: pfDi(m), note: m.note || '' });
+  const categorie = [...GRUPPI.map((g) => g[0]), 'Altro'].map((nome) => { const l = variabiliL.filter((m) => gruppoDi(m) === nome).sort((a, b) => b.data.localeCompare(a.data)); return { nome, importo: r2(l.reduce((a, m) => a + m.importo, 0)), n: l.length, voci: l.map(voce) }; });
   const variabili = r2(variabiliL.reduce((a, m) => a + m.importo, 0));
   // Entrate arrivate sui conti personali: comprese le entrate da altri portafogli (es. Vinted → BBVA),
   // esclusi i giroconti tra conti personali (es. Contanti → BBVA), che spostano soldi già contati
@@ -121,7 +123,8 @@ try {
   const spendibilePrev = r2(entrate + stimeAttese - fisseTot - progrDaFare - variabili - RISERVA);
 
   D = { aggiornato: new Date().toISOString(), oggi, meseK, fineMese, giorniRimasti, riserva: RISERVA, saldo,
-    entrate, entrateL: entrateL.map((m) => ({ desc: m.desc, importo: m.importo, data: m.data })),
+    entrate, entrateL: entrateL.sort((a, b) => b.data.localeCompare(a.data)).map(voce),
+    usciteEff: r2(variabili + fisseMese.filter((f) => f.pagata).reduce((a, f) => a + f.importo, 0) + progr.filter((x) => x.stato === 'Fatta').reduce((a, x) => a + x.importo, 0)),
     stime: stime.map(({ id, voce, importo, stato }) => ({ id, voce, importo, stato })), stimeTot, stimeAttese,
     fisse: fisseMese, fisseTot, progr: progr.map(({ id, voce, importo, stato }) => ({ id, voce, importo, stato })), progrDaFare,
     variabili, variabiliN: variabiliL.length, categorie, resoconto, mesePK, ultime: variabiliL.sort((a, b) => b.data.localeCompare(a.data)).slice(0, 3).map((m) => ({ desc: m.desc, importo: m.importo, data: m.data })),

@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-24",
+  "data": "2026-12-25",
   "giornata": {
     "umore": null,
     "energia": null,
@@ -20,10 +20,22 @@
       "tipo": "FedeVault"
     },
     {
+      "inizio": "17:00",
+      "fine": "18:00",
+      "nome": "Attività fisica",
+      "tipo": "Salute"
+    },
+    {
       "inizio": "18:15",
       "fine": "18:30",
       "nome": "Modifica Vinted",
       "tipo": "FedeVault"
+    },
+    {
+      "inizio": "18:30",
+      "fine": "20:00",
+      "nome": "Live Breaking Italy",
+      "tipo": "Personale"
     },
     {
       "inizio": "20:45",
@@ -32,5 +44,5 @@
       "tipo": "FedeVault"
     }
   ],
-  "aggiornato": "00:00"
+  "aggiornato": "06:41"
 }

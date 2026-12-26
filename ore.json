@@ -19,44 +19,32 @@
         {
           "g": "lun",
           "parti": {
-            "fv": 2.8
+            "fv": 2
           }
         },
         {
           "g": "mar",
-          "parti": {
-            "fv": 0.8
-          }
+          "parti": {}
         },
         {
           "g": "mer",
-          "parti": {
-            "fv": 0.8
-          }
+          "parti": {}
         },
         {
           "g": "gio",
-          "parti": {
-            "fv": 0.8
-          }
+          "parti": {}
         },
         {
           "g": "ven",
-          "parti": {
-            "fv": 0.8
-          }
+          "parti": {}
         },
         {
           "g": "sab",
-          "parti": {
-            "fv": 0.8
-          }
+          "parti": {}
         },
         {
           "g": "dom",
-          "parti": {
-            "fv": 0.8
-          }
+          "parti": {}
         }
       ],
       "righe": [
@@ -67,8 +55,8 @@
         },
         {
           "k": "fv",
-          "fatte": 6.3,
-          "pianificate": 7.3
+          "fatte": 2,
+          "pianificate": 2
         }
       ]
     },
@@ -78,45 +66,31 @@
       "giorni": [
         {
           "g": "lun",
-          "parti": {
-            "fv": 0.8
-          }
+          "parti": {}
         },
         {
           "g": "mar",
-          "parti": {
-            "fv": 0.8
-          }
+          "parti": {}
         },
         {
           "g": "mer",
-          "parti": {
-            "fv": 0.8
-          }
+          "parti": {}
         },
         {
           "g": "gio",
-          "parti": {
-            "fv": 0.8
-          }
+          "parti": {}
         },
         {
           "g": "ven",
-          "parti": {
-            "fv": 0.8
-          }
+          "parti": {}
         },
         {
           "g": "sab",
-          "parti": {
-            "fv": 0.8
-          }
+          "parti": {}
         },
         {
           "g": "dom",
-          "parti": {
-            "fv": 0.8
-          }
+          "parti": {}
         }
       ],
       "righe": [
@@ -128,7 +102,7 @@
         {
           "k": "fv",
           "fatte": 0,
-          "pianificate": 5.3
+          "pianificate": 0
         }
       ]
     }

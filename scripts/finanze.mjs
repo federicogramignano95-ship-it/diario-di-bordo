@@ -100,6 +100,18 @@ try {
       voci: l.sort((a, b) => b.data.localeCompare(a.data)).map((m) => ({ desc: m.desc, importo: m.importo, data: m.data })) };
   }).filter((x) => x.nome !== 'Senza portafoglio' || x.n);
   const voce = (m) => ({ id: m.id, desc: m.desc, importo: m.importo, data: m.data, cat: nomiCat[m.cat] || '', conto: (m.conto || []).map((c) => nomeConto[c]).filter(Boolean).join(', '), pf: pfDi(m), note: m.note || '' });
+  // Patrimonio e portafogli: saldi dei conti attivi, entrate e uscite del mese per portafoglio
+  const attivi = conti.filter((c) => c.stato === 'Attivo');
+  const patrimonio = { totale: r2(attivi.reduce((a, c) => a + c.saldo, 0)), conti: attivi.filter((c) => c.saldo > 0.005).sort((a, b) => b.saldo - a.saldo).map((c) => ({ nome: c.nome, saldo: r2(c.saldo) })) };
+  const portafogli = PORTAFOGLI.map(([id, nome]) => {
+    const cc = attivi.filter((c) => c.pf.includes(id));
+    const ent = mov.filter((m) => m.tipo === 'Entrata' && !m.giro && pfDi(m) === nome);
+    const giroOut = mov.filter((m) => m.tipo === 'Uscita' && m.giro && pfDi(m) === nome && nome !== 'Personale');
+    return { nome, saldo: cc.length ? r2(cc.reduce((a, c) => a + c.saldo, 0)) : null, conti: cc.filter((c) => c.saldo > 0.005).map((c) => ({ nome: c.nome, saldo: r2(c.saldo) })),
+      entrate: r2(ent.reduce((a, m) => a + m.importo, 0)), uscite: r2(usc(mov).filter((m) => pfDi(m) === nome).reduce((a, m) => a + m.importo, 0)), versato: r2(giroOut.reduce((a, m) => a + m.importo, 0)) };
+  });
+  const contoRisp = conti.find((c) => /risparm/i.test(c.nome));
+  const risparmi = { obiettivo: null, scadenza: null, messi: contoRisp ? r2(contoRisp.saldo) : 0, conto: contoRisp ? contoRisp.nome : 'risparmi', attivo: false };
   const categorie = [...GRUPPI.map((g) => g[0]), 'Altro'].map((nome) => { const l = variabiliL.filter((m) => gruppoDi(m) === nome).sort((a, b) => b.data.localeCompare(a.data)); return { nome, importo: r2(l.reduce((a, m) => a + m.importo, 0)), n: l.length, voci: l.map(voce) }; });
   const variabili = r2(variabiliL.reduce((a, m) => a + m.importo, 0));
   // Entrate arrivate sui conti personali: comprese le entrate da altri portafogli (es. Vinted → BBVA),
@@ -123,6 +135,7 @@ try {
   const spendibilePrev = r2(entrate + stimeAttese - fisseTot - progrDaFare - variabili - RISERVA);
 
   D = { aggiornato: new Date().toISOString(), oggi, meseK, fineMese, giorniRimasti, riserva: RISERVA, saldo,
+    patrimonio, portafogli, risparmi,
     entrate, entrateL: entrateL.sort((a, b) => b.data.localeCompare(a.data)).map(voce),
     usciteEff: r2(variabili + fisseMese.filter((f) => f.pagata).reduce((a, f) => a + f.importo, 0) + progr.filter((x) => x.stato === 'Fatta').reduce((a, x) => a + x.importo, 0)),
     stime: stime.map(({ id, voce, importo, stato }) => ({ id, voce, importo, stato })), stimeTot, stimeAttese,

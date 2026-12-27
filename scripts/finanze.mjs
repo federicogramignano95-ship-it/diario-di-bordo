@@ -143,6 +143,7 @@ try {
   const storico = [3, 2, 1, 0].map((n) => { const k = meseMeno(meseK, n); return { k, entrate: tot(entT(k)), uscite: tot(uscT(k)) }; });
   const bilancio = { entrate: tot(entT(meseK)), uscite: tot(uscT(meseK)), entrateN: entT(meseK).length, usciteN: uscT(meseK).length,
     entratePrec: tot(entT(mesePK)), uscitePrec: tot(uscT(mesePK)), giorniE: sommaG(entT(meseK), meseK), giorniU: sommaG(uscT(meseK), meseK),
+    giorniEPrec: sommaG(entT(mesePK), mesePK), giorniUPrec: sommaG(uscT(mesePK), mesePK), giorniMesePrec: new Date(Y, M - 1, 0).getDate(),
     giorniMese: new Date(Y, M, 0).getDate(), oggiG: +oggi.slice(8, 10), storico,
     mediaAvanzo: r2(storico.reduce((a, x) => a + x.entrate - x.uscite, 0) / storico.length) };
 

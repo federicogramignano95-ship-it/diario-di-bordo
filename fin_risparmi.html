@@ -24,29 +24,18 @@ body.fill .c{height:calc(100vh - 4px);min-height:0}
 @keyframes sp{to{transform:rotate(360deg)}}
 
 *{scrollbar-width:none}*::-webkit-scrollbar{display:none}
-.c{gap:10px}.c>*{flex:none}
-.top{display:flex;justify-content:space-between;align-items:baseline}
-.top h3{margin:0;font-size:14px;font-weight:700;letter-spacing:-.2px}
-.top span{font-size:11px;color:var(--soft);font-weight:600}
-.rs{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;border-radius:16px;background:linear-gradient(180deg,#f2fbf8,#fff 75%);box-shadow:0 0 0 1px #cfeee4,0 6px 14px -12px rgba(0,168,150,.5);padding:12px 14px}
-.rg{width:96px;height:96px}
-.rg text{font-family:var(--hf)}
-.nn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.nn div{border-radius:10px;background:#fff;box-shadow:0 0 0 1px #e1f1ec;padding:7px 9px;min-width:0}
-.nn small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--soft)}
-.nn b{display:block;font-size:16px;font-weight:700;letter-spacing:-.4px;font-variant-numeric:tabular-nums;margin-top:1px}
-.nn em{display:block;font-style:normal;font-size:10.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st{display:flex;gap:8px;align-items:flex-start;border-radius:12px;background:#fbfbe9;box-shadow:0 0 0 1px #ecedc3;padding:8px 10px;font-size:11.5px;color:#6b6c2f;line-height:1.4}
-.st i{font-size:15px;margin-top:1px}
-.st b{color:#4f5020}
-.how{display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--soft)}
-.how span{display:inline-flex;gap:4px;align-items:center;border-radius:999px;background:#f4f8f7;padding:3px 8px}
-.how i{color:#00a896}
-@media (max-width:420px){.rs{grid-template-columns:1fr;justify-items:center}.nn{grid-template-columns:1fr 1fr 1fr}}</style></head><body><div class="c">
-<div class="top"><h3>Obiettivo risparmi</h3><span id="ag"></span></div>
-<div class="rs" id="rs"></div>
-<div class="st" id="st"></div>
-<div class="how"><span><i class="ti ti-arrows-exchange"></i>Metti da parte con un giroconto verso «risparmi»</span><span><i class="ti ti-target"></i>Obiettivo e scadenza nel database Obiettivi</span></div>
+body{color:#fff}
+.c{background:#002846;border:none;border-radius:22px;box-shadow:0 1px 2px rgba(0,40,70,.06),0 8px 24px rgba(0,40,70,.1);height:128px;flex-direction:row;align-items:center;gap:16px;padding:0 20px}
+svg{flex:none}
+.tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.tx small{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:#b9c9d6}
+.tx b{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.tx span{font-size:12px;color:#b9c9d6;line-height:1.35}
+.st{font-size:12px;font-weight:700;padding:8px 12px;border-radius:999px;background:#e6ff00;color:#002846;flex:none;white-space:nowrap}
+@media (max-width:360px){.st{display:none}}</style></head><body><div class="c" id="w">
+<svg width="84" height="84" viewBox="0 0 86 86" role="img" aria-label="Avanzamento obiettivo risparmi" id="rg"></svg>
+<div class="tx"><small>Obiettivo risparmi</small><b id="ms"></b><span id="nt"></span></div>
+<span class="st" id="st"></span>
 </div><script type="application/json" id="fallback">{}</script><script type="application/json" id="demo">{}</script><script>const DATI_FILE="finanze.json";const DATI_URL='https://raw.githubusercontent.com/federicogramignano95-ship-it/diario-di-bordo/main/'+DATI_FILE.replace('.json','.enc.json');
 const _b64=(s)=>Uint8Array.from(atob(s),(c)=>c.charCodeAt(0));
 async function _deriva(pw){const t=new TextEncoder();const b=await crypto.subtle.importKey('raw',t.encode(pw),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:t.encode('diario-di-bordo/widget/v1'),iterations:210000,hash:'SHA-256'},b,256);let s='';new Uint8Array(bits).forEach((x)=>s+=String.fromCharCode(x));return btoa(s)}
@@ -62,6 +51,7 @@ async function carica(){
   if(k){try{return await _apri(enc,k)}catch(e){return _lucchetto(enc,'La password è cambiata: inseriscila di nuovo.')}}
   return _lucchetto(enc,'');
 }
+
 const oggi=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
 const gg=(s)=>Math.round((new Date(s+'T00:00:00')-oggi())/864e5);
 const it=(n,dec=0)=>Number(n).toLocaleString('it-IT',{minimumFractionDigits:dec,maximumFractionDigits:dec});
@@ -71,19 +61,15 @@ const esc=(s)=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'
 function conta(el,to,dur=1200,dec=0,suf=''){if(!el)return;if(!to){el.textContent=it(0,dec)+suf;return}const t0=performance.now();const f=(t)=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=it(to*e,dec)+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function urgenza(d){return d==null?['#8a8f9c','#f1f2f5']:d<=30?['#ef5a4c','#fdecea']:d<=90?['#e08a1e','#fff1de']:['#3d86f7','#edf4ff']}
 function aggiornaBtn(el){el.onclick=()=>{el.classList.add('spin');setTimeout(()=>location.reload(),400)}}
-const E=x=>'€ '+String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const $=id=>document.getElementById(id);
+const E2=x=>it(x,2)+' €';
 carica().then(D=>{
-  const R=D.risparmi;if(!R){$('rs').innerHTML='<small>Dati in arrivo</small>';return}
-  const oggi=new Date(D.oggi+'T12:00'),fine=R.scadenza?new Date(R.scadenza+'T12:00'):null;
-  const mesi=fine?Math.max(1,(fine.getFullYear()-oggi.getFullYear())*12+fine.getMonth()-oggi.getMonth()):null;
-  const manca=Math.max(0,(R.obiettivo||0)-R.messi),pc=R.obiettivo?Math.min(100,R.messi/R.obiettivo*100):0;
-  $('ag').textContent=fine?'entro '+fine.toLocaleDateString('it-IT',{month:'long',year:'numeric'}):'scadenza da scegliere';
-  const C=2*Math.PI*40,L=C*pc/100;
-  $('rs').innerHTML=`<svg class="rg" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="#e3efec" stroke-width="10"/>${pc>0?`<circle cx="48" cy="48" r="40" fill="none" stroke="#00a896" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L} ${C}" transform="rotate(-90 48 48)"/>`:''}<text x="48" y="52" text-anchor="middle" font-size="19" font-weight="700" fill="#05608b">${Math.round(pc)}%</text><text x="48" y="65" text-anchor="middle" font-size="7.5" font-weight="700" fill="#7a8a89" letter-spacing=".5">RAGGIUNTO</text></svg>
-    <div class="nn"><div><small>Obiettivo</small><b>${R.obiettivo?E(R.obiettivo):'—'}</b><em>${fine?fine.toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'}):'da decidere'}</em></div>
-    <div><small>Messi da parte</small><b style="color:#00876f">${E(R.messi)}</b><em>conto «${esc(R.conto)}»</em></div>
-    <div><small>Al mese</small><b>${mesi?E(Math.ceil(manca/mesi)):'—'}</b><em>${mesi?mesi+' mesi rimasti':''}</em></div></div>`;
-  $('st').innerHTML=R.attivo?`<i class="ti ti-trending-up"></i><span>Mancano <b>${E(manca)}</b>.</span>`:`<i class="ti ti-hourglass"></i><span><b>Si attiva con le entrate fisse.</b> Per ora è una bozza: quando avrai uno stipendio o entrate regolari, fissi obiettivo e scadenza e il widget segue i giroconti verso il conto «risparmi».</span>`;
+  const R=D.risparmi||{messi:0},B=D.bilancio||{};
+  const p=R.obiettivo?Math.min(1,R.messi/R.obiettivo):0,r=34,C=2*Math.PI*r;
+  $('rg').innerHTML=`<circle cx="43" cy="43" r="${r}" fill="none" stroke="#1e4664" stroke-width="10"/><circle cx="43" cy="43" r="${r}" fill="none" stroke="#e6ff00" stroke-width="10" stroke-linecap="round" stroke-dasharray="${Math.max(3,p*C)} ${C}" transform="rotate(-90 43 43)"/><text x="43" y="49" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" font-family="Heros,Helvetica,Arial,sans-serif">${Math.round(p*100)}%</text>`;
+  $('ms').textContent=R.obiettivo?`${E2(R.messi)} di ${E2(R.obiettivo)}`:`${E2(R.messi)} da parte`;
+  const md=B.mediaAvanzo;
+  $('nt').textContent=md!=null?`Ti avanzano in media ${md>=0?'+':'−'}${it(Math.abs(md))} € al mese (ultimi ${(B.storico||[]).length} mesi)`:'';
+  $('st').textContent=R.obiettivo?'Attivo':'Da impostare';
 });
 </script></body></html>

@@ -24,39 +24,29 @@ body.fill .c{height:calc(100vh - 4px);min-height:0}
 @keyframes sp{to{transform:rotate(360deg)}}
 
 *{scrollbar-width:none}*::-webkit-scrollbar{display:none}
-.c{gap:10px}.c>*{flex:none}
-.top{display:flex;justify-content:space-between;align-items:baseline}
-.top h3{margin:0;font-size:14px;font-weight:700;letter-spacing:-.2px}
-.top span{font-size:11px;color:var(--soft);font-weight:600}
-.tb{display:flex;height:10px;border-radius:6px;overflow:hidden;gap:2px;background:#eef3f2}
-.tb i{display:block;height:100%;transform-origin:left;animation:gr 1s cubic-bezier(.2,.8,.2,1) both}
+:root{--navy:#002846;--teal:#006464;--neon:#00ff50;--lime:#e6ff00;--sub:#4a6378;--gray:#8a9aa8;--tr:#e8eef1}
+body{color:var(--navy)}
+.c{border:1px solid #dfe6ea;border-radius:22px;box-shadow:0 1px 2px rgba(0,40,70,.06),0 8px 24px rgba(0,40,70,.06);padding:0 10px 0 22px;height:128px;flex-direction:row;align-items:center;gap:0}
+.tt{display:flex;flex-direction:column;gap:6px;padding-right:18px;border-right:1px solid var(--tr);flex:none}
+.tt small{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--gray)}
+.tt b{font-size:34px;font-weight:700;letter-spacing:-1.2px;line-height:1;font-variant-numeric:tabular-nums}
+.tt .bar{display:flex;height:6px;width:160px;border-radius:9px;overflow:hidden;gap:2px;background:#eef2f4}
+.tt .bar i{display:block;height:100%;transform-origin:left;animation:gr 1s cubic-bezier(.2,.8,.2,1) both}
+.tt .d{font-size:12px;font-weight:700}
+.cl{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:11px;padding:0 16px;border-right:1px solid var(--tr)}
+.cl:last-of-type{border-right:none}
+.cl .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none}
+.cl div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cl small{font-size:13px;font-weight:700;color:var(--gray)}
+.cl b{font-size:23px;font-weight:700;letter-spacing:-.4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cl span{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw{width:44px;height:44px;border-radius:999px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:19px;flex:none;margin:0 6px}
 @keyframes gr{from{transform:scaleX(0)}}
-.lg{display:flex;gap:12px;font-size:10.5px;color:var(--soft);flex-wrap:wrap}
-.lg span{display:inline-flex;gap:5px;align-items:center}.lg i{width:8px;height:8px;border-radius:3px}.lg b{color:var(--ink);font-variant-numeric:tabular-nums}
-.gr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pf{border-radius:14px;background:#fff;box-shadow:0 0 0 1px #e6ecea,0 6px 14px -12px rgba(5,96,139,.35);padding:10px 11px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.pf .h{display:flex;gap:7px;align-items:center}
-.pf .ic{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:13px;flex:none}
-.pf h4{margin:0;font-size:12.5px;font-weight:700;flex:1}
-.pf .q{font-size:10.5px;font-weight:700;color:var(--soft);font-variant-numeric:tabular-nums}
-.pf .s{font-size:20px;font-weight:700;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
-.pf .s.no{font-size:13px;color:var(--soft);font-weight:600;letter-spacing:0;padding:5px 0 3px}
-.pf .ct{display:flex;flex-direction:column;gap:2px;min-height:44px}
-.pf .ct div{display:flex;justify-content:space-between;font-size:11px;color:var(--soft)}
-.pf .ct b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-.pf .mm{display:grid;grid-template-columns:1fr 1fr;gap:5px;border-top:1px solid #f0f3f2;padding-top:6px}
-.pf .mm div{border-radius:8px;background:#f4f8f7;padding:4px 6px}
-.pf .mm small{display:block;font-size:9px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--soft)}
-.pf .mm b{font-size:12px;font-variant-numeric:tabular-nums}
-.pf .mm .e b{color:#00876f}.pf .mm .u b{color:#05608b}
-.ft{display:flex;justify-content:space-between;font-size:11px;color:var(--soft);padding:0 2px}
-.ft b{color:var(--ink)}
-@media (max-width:620px){.gr3{grid-template-columns:1fr}.pf .ct{min-height:0}}</style></head><body><div class="c">
-<div class="top"><h3>Portafogli</h3><span id="ag"></span></div>
-<div class="tb" id="tb"></div>
-<div class="lg" id="lg"></div>
-<div class="gr3" id="gr"></div>
-<div class="ft" id="ft"></div>
+@media (prefers-reduced-motion:reduce){.tt .bar i{animation:none}}
+@media (max-width:720px){.c{height:auto;flex-wrap:wrap;padding:16px;gap:14px}.tt{border-right:none;width:100%}.cl{flex:1 1 40%;border-right:none;padding:0}.sw{display:none}}</style></head><body><div class="c" id="w">
+<div class="tt"><small>Portafogli</small><b id="tot">0</b><div class="bar" id="bar"></div><span class="d" id="dl"></span></div>
+<div id="cells" style="display:contents"></div>
+<a class="sw" href="https://www.notion.so/42ae3aada8e08117b979d8abac8f230e" target="_blank" rel="noopener" aria-label="Apri Movimenti per un trasferimento" title="Trasferimento"><i class="ti ti-arrows-exchange"></i></a>
 </div><script type="application/json" id="fallback">{}</script><script type="application/json" id="demo">{}</script><script>const DATI_FILE="finanze.json";const DATI_URL='https://raw.githubusercontent.com/federicogramignano95-ship-it/diario-di-bordo/main/'+DATI_FILE.replace('.json','.enc.json');
 const _b64=(s)=>Uint8Array.from(atob(s),(c)=>c.charCodeAt(0));
 async function _deriva(pw){const t=new TextEncoder();const b=await crypto.subtle.importKey('raw',t.encode(pw),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:t.encode('diario-di-bordo/widget/v1'),iterations:210000,hash:'SHA-256'},b,256);let s='';new Uint8Array(bits).forEach((x)=>s+=String.fromCharCode(x));return btoa(s)}
@@ -72,6 +62,7 @@ async function carica(){
   if(k){try{return await _apri(enc,k)}catch(e){return _lucchetto(enc,'La password è cambiata: inseriscila di nuovo.')}}
   return _lucchetto(enc,'');
 }
+
 const oggi=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
 const gg=(s)=>Math.round((new Date(s+'T00:00:00')-oggi())/864e5);
 const it=(n,dec=0)=>Number(n).toLocaleString('it-IT',{minimumFractionDigits:dec,maximumFractionDigits:dec});
@@ -81,21 +72,19 @@ const esc=(s)=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'
 function conta(el,to,dur=1200,dec=0,suf=''){if(!el)return;if(!to){el.textContent=it(0,dec)+suf;return}const t0=performance.now();const f=(t)=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=it(to*e,dec)+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function urgenza(d){return d==null?['#8a8f9c','#f1f2f5']:d<=30?['#ef5a4c','#fdecea']:d<=90?['#e08a1e','#fff1de']:['#3d86f7','#edf4ff']}
 function aggiornaBtn(el){el.onclick=()=>{el.classList.add('spin');setTimeout(()=>location.reload(),400)}}
-const E=x=>(x<0?'−':'')+'€ '+it(Math.abs(x),2);
 const $=id=>document.getElementById(id);
-const COL={Personale:['#05608b','linear-gradient(120deg,#05608b,#0b7aa8)','user'],FedeVault:['#00a896','linear-gradient(120deg,#00a896,#02c39a)','cards'],Studio:['#028090','linear-gradient(120deg,#028090,#3bbfa0)','building']};
+const E2=x=>(x<0?'−':'')+it(Math.abs(x),2)+' €';
+const S=x=>(x>=0?'+':'−')+it(Math.abs(x),2)+' €';
+const COL={Personale:['#006464','#fff','wallet'],FedeVault:['#002846','#fff','shopping-bag'],Studio:['#00ff50','#002846','ruler-2']};
 carica().then(D=>{
-  const P=(D.portafogli||[]).slice().sort((a,b)=>(b.saldo??-1)-(a.saldo??-1));if(!P.length){$('gr').innerHTML='<small>Dati in arrivo</small>';return}
-  const mese=new Date(D.meseK+'-15T12:00').toLocaleDateString('it-IT',{month:'long'});
-  const tot=P.reduce((s,p)=>s+(p.saldo||0),0)||1;
-  $('ag').textContent='totale '+E(tot);
-  $('tb').innerHTML=P.filter(p=>p.saldo>0).map(p=>`<i style="width:${p.saldo/tot*100}%;background:${COL[p.nome][0]}"></i>`).join('');
-  $('lg').innerHTML=P.filter(p=>p.saldo>0).map(p=>`<span><i style="background:${COL[p.nome][0]}"></i>${esc(p.nome)} <b>${Math.round(p.saldo/tot*100)}%</b></span>`).join('');
-  $('gr').innerHTML=P.map(p=>{const c=COL[p.nome]||['#888','#888','wallet'];return `<div class="pf"><div class="h"><span class="ic" style="background:${c[1]}"><i class="ti ti-${c[2]}"></i></span><h4>${esc(p.nome)}</h4><span class="q">${p.saldo!=null?Math.round(p.saldo/tot*100)+'%':''}</span></div>
-    ${p.saldo!=null?`<div class="s">${E(p.saldo)}</div>`:'<div class="s no">Nessun conto: paga dal BBVA</div>'}
-    <div class="ct">${p.conti.map(k=>`<div><span>${esc(k.nome)}</span><b>${E(k.saldo)}</b></div>`).join('')}</div>
-    <div class="mm"><div class="e"><small>Entrate ${mese.slice(0,3)}</small><b>+${E(p.entrate).replace('€ ','€ ')}</b></div><div class="u"><small>Uscite ${mese.slice(0,3)}</small><b>−${E(p.uscite)}</b></div></div></div>`}).join('');
-  const fv=P.find(p=>p.nome==='FedeVault');
-  $('ft').innerHTML=`<span>${fv&&fv.versato?`Da FedeVault a Personale questo mese <b>${E(fv.versato)}</b>`:'Saldi dei conti attivi'}</span><span>Giroconti esclusi</span>`;
+  const P=D.portafogli||[],B=D.bilancio||{};if(!P.length)return;
+  const by=Object.fromEntries(P.map(p=>[p.nome,p]));
+  const tot=P.reduce((s,p)=>s+(p.saldo||0),0);
+  conta($('tot'),tot,1100,2,' €');
+  $('bar').innerHTML=['Personale','FedeVault','Studio'].filter(n=>by[n]&&by[n].saldo>0).map(n=>`<i style="flex:${by[n].saldo} 1 0;background:${COL[n][0]}"></i>`).join('');
+  if(B.entrate!=null){const d=B.entrate-B.uscite;$('dl').textContent=S(d)+' a '+new Date(D.meseK+'-15T12:00').toLocaleDateString('it-IT',{month:'long'});$('dl').style.color=d>=0?'#0b5a2a':'#8a1c14'}
+  const versato=P.filter(p=>p.nome!=='Personale').reduce((s,p)=>s+(p.versato||0),0);
+  const nota={Personale:p=>'Mese '+S(p.entrate+versato-p.uscite),FedeVault:p=>'Netto '+S(p.entrate-p.uscite),Studio:p=>p.saldo==null?('Speso '+E2(p.uscite)):('Mese '+S(p.entrate-p.uscite))};
+  $('cells').innerHTML=['Personale','FedeVault','Studio'].filter(n=>by[n]).map(n=>{const p=by[n],c=COL[n];return `<div class="cl"><span class="ic" style="background:${c[0]};color:${c[1]}"><i class="ti ti-${c[2]}"></i></span><div><small>${n}</small><b>${p.saldo!=null?E2(p.saldo):'—'}</b><span>${nota[n](p)}</span></div></div>`}).join('');
 });
 </script></body></html>

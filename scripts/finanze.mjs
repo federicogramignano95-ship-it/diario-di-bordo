@@ -72,7 +72,8 @@ try {
   // Movimenti del mese
   const [aP, mP] = meseK.split('-').map(Number);
   const mesePK = mP === 1 ? `${aP - 1}-12` : `${aP}-${String(mP - 1).padStart(2, '0')}`;
-  const tutti = (await query(MOVIMENTI, { filter: { property: 'Data', date: { on_or_after: `${mesePK}-01` } } })).map((p) => { const q = p.properties; return {
+  const meseMeno = (k, n) => { let [a, m] = k.split('-').map(Number); m -= n; while (m < 1) { m += 12; a -= 1; } return `${a}-${String(m).padStart(2, '0')}`; };
+  const tutti = (await query(MOVIMENTI, { filter: { property: 'Data', date: { on_or_after: `${meseMeno(meseK, 3)}-01` } } })).map((p) => { const q = p.properties; return {
     id: pulito(p.id), note: testo(q['Note']), data: (data(q['Data']) || '').slice(0, 10), tipo: sel(q['Tipo']), stato: sel(q['Stato']), importo: num(q['Importo']),
     giro: bool(q['Giroconto']), pf: rel(q['Portafoglio']), conto: rel(q['Conto']), sp: rel(q['Spesa programmata']), desc: testo(q['Descrizione']), cat: rel(q['Categoria'])[0] || '', linea: sel(q['Linea']) }; })
     .filter((m) => m.data && m.stato === 'Effettuato');
@@ -134,8 +135,19 @@ try {
   const spendibile = r2(entrate - fisseTot - progrDaFare - variabili - RISERVA);
   const spendibilePrev = r2(entrate + stimeAttese - fisseTot - progrDaFare - variabili - RISERVA);
 
+  // Bilancio del mese per i widget Entrate e Uscite (tutti i portafogli, giroconti esclusi)
+  const sommaG = (l, k) => { const g = Array(31).fill(0); for (const m of l) if (m.data.startsWith(k)) g[+m.data.slice(8, 10) - 1] += m.importo; return g.map(r2); };
+  const entT = (k) => tutti.filter((m) => m.tipo === 'Entrata' && !m.giro && m.data.startsWith(k));
+  const uscT = (k) => tutti.filter((m) => m.tipo === 'Uscita' && !m.giro && m.data.startsWith(k));
+  const tot = (l) => r2(l.reduce((a, m) => a + m.importo, 0));
+  const storico = [3, 2, 1, 0].map((n) => { const k = meseMeno(meseK, n); return { k, entrate: tot(entT(k)), uscite: tot(uscT(k)) }; });
+  const bilancio = { entrate: tot(entT(meseK)), uscite: tot(uscT(meseK)), entrateN: entT(meseK).length, usciteN: uscT(meseK).length,
+    entratePrec: tot(entT(mesePK)), uscitePrec: tot(uscT(mesePK)), giorniE: sommaG(entT(meseK), meseK), giorniU: sommaG(uscT(meseK), meseK),
+    giorniMese: new Date(Y, M, 0).getDate(), oggiG: +oggi.slice(8, 10), storico,
+    mediaAvanzo: r2(storico.reduce((a, x) => a + x.entrate - x.uscite, 0) / storico.length) };
+
   D = { aggiornato: new Date().toISOString(), oggi, meseK, fineMese, giorniRimasti, riserva: RISERVA, saldo,
-    patrimonio, portafogli, risparmi,
+    patrimonio, portafogli, risparmi, bilancio,
     entrate, entrateL: entrateL.sort((a, b) => b.data.localeCompare(a.data)).map(voce),
     usciteEff: r2(variabili + fisseMese.filter((f) => f.pagata).reduce((a, f) => a + f.importo, 0) + progr.filter((x) => x.stato === 'Fatta').reduce((a, x) => a + x.importo, 0)),
     stime: stime.map(({ id, voce, importo, stato }) => ({ id, voce, importo, stato })), stimeTot, stimeAttese,
@@ -150,6 +162,7 @@ try {
     // Ultimi movimenti personali (entrate e uscite)
     ultimiMov: [...usciteP.map((m) => ({ ...m, t: 'U' })), ...entrateL.map((m) => ({ ...m, t: 'E' }))].sort((a, b) => b.data.localeCompare(a.data)).slice(0, 8)
       .map((m) => ({ t: m.t, desc: m.desc, importo: m.importo, data: m.data, cat: nomiCat[m.cat] || '' })) };
+  console.log('Bilancio', JSON.stringify({ e: bilancio.entrate, u: bilancio.uscite, ep: bilancio.entratePrec, up: bilancio.uscitePrec, media: bilancio.mediaAvanzo }));
   console.log('Finanze', meseK, 'entrate', entrate, 'stime', stimeTot, 'fisse', fisseTot, 'programmate', progrDaFare, 'variabili', variabili, 'spendibile', spendibile, 'previsto', spendibilePrev);
 } catch (e) { console.log('Finanze non leggibili:', e.message); }
 

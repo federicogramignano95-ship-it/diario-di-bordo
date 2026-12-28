@@ -187,7 +187,8 @@ try {
       mediaVar: r2(Math.max(0, completi.reduce((a, x) => a + x.uscite, 0) / completi.length - fisseTot)) };
     // Obiettivi di risparmio
     let obiettivi = [];
-    try { obiettivi = (await query(OBIETTIVI)).map((p) => { const q = p.properties; return { nome: testo(q['Obiettivo']), importo: num(q['Importo']), messi: r2(num(q['Messo da parte'])), scadenza: (data(q['Scadenza']) || '').slice(0, 10) || null, stato: sel(q['Stato']) }; })
+    try { const movId = Object.fromEntries(tutti.map((m) => [m.id, m]));
+    obiettivi = (await query(OBIETTIVI)).map((p) => { const q = p.properties; const vers = rel(q['Versamenti']).map((id) => movId[id]).filter(Boolean).map((m) => ({ data: m.data, importo: m.importo })).sort((a, b) => b.data.localeCompare(a.data)); return { nome: testo(q['Obiettivo']), importo: num(q['Importo']), messi: r2(num(q['Messo da parte'])), scadenza: (data(q['Scadenza']) || '').slice(0, 10) || null, stato: sel(q['Stato']), creato: (p.created_time || '').slice(0, 10), versamenti: vers.slice(0, 5), nVers: rel(q['Versamenti']).length }; })
       .filter((o) => o.stato === 'Attivo').sort((a, b) => (a.scadenza || '9999').localeCompare(b.scadenza || '9999')); } catch (e) { console.log('Obiettivi:', e.message); }
     Object.assign(v2, { g, cat, piano, obiettivi, mesePrecNome: new Date(`${mesePK}-15T12:00:00Z`).toLocaleDateString('it-IT', { month: 'short', timeZone: TZ }) });
   } catch (e) { console.log('Widget v2:', e.message); }

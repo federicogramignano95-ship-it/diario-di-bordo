@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-28",
+  "data": "2026-12-29",
   "giornata": {
     "umore": null,
     "energia": null,
@@ -12,13 +12,7 @@
       "fine": "09:30",
       "nome": "Morning routine",
       "tipo": "Personale"
-    },
-    {
-      "inizio": "17:00",
-      "fine": "18:00",
-      "nome": "Attività fisica",
-      "tipo": "Salute"
     }
   ],
-  "aggiornato": "06:48"
+  "aggiornato": "00:10"
 }

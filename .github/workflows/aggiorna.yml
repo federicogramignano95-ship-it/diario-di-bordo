@@ -1,7 +1,7 @@
 name: Aggiorna widget
 on:
   schedule:
-    - cron: "*/30 5-22 * * *"   # ogni 30 minuti, circa 6–23 ora di Roma
+    - cron: "*/10 5-22 * * *"   # ogni 10 minuti, circa 6–23 ora di Roma
   workflow_dispatch: {}
 permissions:
   contents: write

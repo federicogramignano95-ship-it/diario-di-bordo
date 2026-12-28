@@ -11,6 +11,7 @@ const SPESE = '42ee3aad-a8e0-81ca-bf3d-000b0cb59690';
 const PREV = '439e3aad-a8e0-8177-aab1-000b4dd761fc';
 const MESI = '42ce3aad-a8e0-81ec-a570-000b4addc07c';
 const CATEGORIE = '42ce3aad-a8e0-8113-b225-000bd13700d4';
+const OBIETTIVI = '444e3aad-a8e0-8155-9c02-000bc6a17c29';
 // Categorie delle spese variabili mostrate nel widget (nome nel widget: categorie Notion che ci confluiscono)
 const GRUPPI = [
   ['Spesa alimentare', ['Spesa alimentare']],
@@ -73,7 +74,7 @@ try {
   const [aP, mP] = meseK.split('-').map(Number);
   const mesePK = mP === 1 ? `${aP - 1}-12` : `${aP}-${String(mP - 1).padStart(2, '0')}`;
   const meseMeno = (k, n) => { let [a, m] = k.split('-').map(Number); m -= n; while (m < 1) { m += 12; a -= 1; } return `${a}-${String(m).padStart(2, '0')}`; };
-  const tutti = (await query(MOVIMENTI, { filter: { property: 'Data', date: { on_or_after: `${meseMeno(meseK, 3)}-01` } } })).map((p) => { const q = p.properties; return {
+  const tutti = (await query(MOVIMENTI, { filter: { property: 'Data', date: { on_or_after: `${meseMeno(meseK, 12)}-01` } } })).map((p) => { const q = p.properties; return {
     id: pulito(p.id), note: testo(q['Note']), data: (data(q['Data']) || '').slice(0, 10), tipo: sel(q['Tipo']), stato: sel(q['Stato']), importo: num(q['Importo']),
     giro: bool(q['Giroconto']), pf: rel(q['Portafoglio']), conto: rel(q['Conto']), sp: rel(q['Spesa programmata']), desc: testo(q['Descrizione']), cat: rel(q['Categoria'])[0] || '', linea: sel(q['Linea']) }; })
     .filter((m) => m.data && m.stato === 'Effettuato');
@@ -124,8 +125,8 @@ try {
   // Previsioni di bilancio del mese
   let mesePid = null;
   try { const ms = await query(MESI, { filter: { property: 'Chiave', rich_text: { equals: meseK } } }); mesePid = ms[0] ? pulito(ms[0].id) : null; } catch (e) { console.log('Mesi:', e.message); }
-  const prev = (await query(PREV)).map((p) => { const q = p.properties; return { id: pulito(p.id), voce: testo(q['Voce']), tipo: sel(q['Tipo']), importo: num(q['Importo']), stato: sel(q['Stato']) || 'Prevista', mese: rel(q['Mese']) }; })
-    .filter((x) => x.stato !== 'Annullata' && (mesePid ? x.mese.includes(mesePid) : false));
+  const prevTutte = (await query(PREV)).map((p) => { const q = p.properties; return { id: pulito(p.id), voce: testo(q['Voce']), tipo: sel(q['Tipo']), importo: num(q['Importo']), stato: sel(q['Stato']) || 'Prevista', mese: rel(q['Mese']) }; });
+  const prev = prevTutte.filter((x) => x.stato !== 'Annullata' && (mesePid ? x.mese.includes(mesePid) : false));
   const progr = prev.filter((x) => x.tipo === 'Spesa programmata');
   const stime = prev.filter((x) => x.tipo === 'Stima entrata');
   const progrDaFare = r2(progr.filter((x) => x.stato === 'Prevista').reduce((a, x) => a + x.importo, 0));
@@ -147,8 +148,52 @@ try {
     giorniMese: new Date(Y, M, 0).getDate(), oggiG: +oggi.slice(8, 10), storico,
     mediaAvanzo: r2(storico.reduce((a, x) => a + x.entrate - x.uscite, 0) / storico.length) };
 
+
+  // ---- Widget v2: Entrate, Uscite, Andamento, Portafogli, Risparmi (28/12) ----
+  const v2 = {};
+  try {
+    const PF3 = PORTAFOGLI.map((x) => x[1]);
+    const pfId = Object.fromEntries(PORTAFOGLI.map(([id, n]) => [id, n]));
+    const cats = (await query(CATEGORIE)).map((p) => { const q = p.properties; return { id: pulito(p.id), nome: testo(q['Categoria']), tipo: sel(q['Tipo']), ord: num(q['Ordine']), pf: pfId[rel(q['Portafoglio predefinito'])[0]] || '' }; });
+    const catDi = Object.fromEntries(cats.map((c) => [c.id, c]));
+    const flusso = (t) => tutti.filter((m) => m.tipo === t && !m.giro);
+    const pfV = (m) => { const n = pfDi(m); return PF3.includes(n) ? n : 'Personale'; };
+    // Importi giorno per giorno degli ultimi 12 mesi, per portafoglio: { E: { Personale: { '2026-12-03': 25 } } }
+    const g = {};
+    for (const [k, t] of [['E', 'Entrata'], ['U', 'Uscita']]) { g[k] = Object.fromEntries(PF3.map((n) => [n, {}])); for (const m of flusso(t)) { const o = g[k][pfV(m)]; o[m.data] = r2((o[m.data] || 0) + m.importo); } }
+    // Categorie per portafoglio: questo mese e il precedente (anche quelle a 0)
+    const cat = {};
+    for (const [k, t] of [['E', 'Entrata'], ['U', 'Uscita']]) {
+      cat[k] = {};
+      for (const n of PF3) {
+        const l = flusso(t).filter((m) => pfV(m) === n), som = {}, somP = {};
+        for (const m of l) { const c = catDi[m.cat]?.nome || 'Senza categoria'; if (m.data.startsWith(meseK)) som[c] = r2((som[c] || 0) + m.importo); else if (m.data.startsWith(mesePK)) somP[c] = r2((somP[c] || 0) + m.importo); }
+        const nomi = cats.filter((c) => c.tipo === t && c.pf === n).sort((a, b) => a.ord - b.ord).map((c) => c.nome);
+        for (const c of [...Object.keys(som), ...Object.keys(somP)]) if (!nomi.includes(c)) nomi.push(c);
+        cat[k][n] = nomi.map((c) => ({ c, v: som[c] || 0, pv: somP[c] || 0 }));
+      }
+    }
+    // Piano del mese successivo: entrate previste e spese programmate ripartono da 0, le spese fisse restano
+    const [nA, nM] = meseK.split('-').map(Number);
+    const meseN = nM === 12 ? `${nA + 1}-01` : `${nA}-${String(nM + 1).padStart(2, '0')}`;
+    let meseNPid = null;
+    try { const ms = await query(MESI, { filter: { property: 'Chiave', rich_text: { equals: meseN } } }); meseNPid = ms[0] ? pulito(ms[0].id) : null; } catch {}
+    const prevN = meseNPid ? prevTutte.filter((x) => x.stato !== 'Annullata' && x.mese.includes(meseNPid)) : [];
+    const voci = (f) => prevN.filter(f).map(({ voce, importo, stato }) => ({ voce, importo, stato }));
+    const completi = storico.slice(0, 3);
+    const piano = { k: meseN, nome: new Date(`${meseN}-15T12:00:00Z`).toLocaleDateString('it-IT', { month: 'long', timeZone: TZ }),
+      fisse: fisse.map((f) => ({ nome: f.nome, importo: f.importo, giorno: f.prossimo ? +f.prossimo.slice(8, 10) : null })).sort((a, b) => (a.giorno || 99) - (b.giorno || 99)),
+      entrate: voci((x) => x.tipo === 'Stima entrata'), progr: voci((x) => x.tipo === 'Spesa programmata'), variabili: voci((x) => /variabil/i.test(x.tipo)),
+      mediaVar: r2(Math.max(0, completi.reduce((a, x) => a + x.uscite, 0) / completi.length - fisseTot)) };
+    // Obiettivi di risparmio
+    let obiettivi = [];
+    try { obiettivi = (await query(OBIETTIVI)).map((p) => { const q = p.properties; return { nome: testo(q['Obiettivo']), importo: num(q['Importo']), messi: r2(num(q['Messo da parte'])), scadenza: (data(q['Scadenza']) || '').slice(0, 10) || null, stato: sel(q['Stato']) }; })
+      .filter((o) => o.stato === 'Attivo').sort((a, b) => (a.scadenza || '9999').localeCompare(b.scadenza || '9999')); } catch (e) { console.log('Obiettivi:', e.message); }
+    Object.assign(v2, { g, cat, piano, obiettivi, mesePrecNome: new Date(`${mesePK}-15T12:00:00Z`).toLocaleDateString('it-IT', { month: 'short', timeZone: TZ }) });
+  } catch (e) { console.log('Widget v2:', e.message); }
+
   D = { aggiornato: new Date().toISOString(), oggi, meseK, fineMese, giorniRimasti, riserva: RISERVA, saldo,
-    patrimonio, portafogli, risparmi, bilancio,
+    patrimonio, portafogli, risparmi, bilancio, v2,
     entrate, entrateL: entrateL.sort((a, b) => b.data.localeCompare(a.data)).map(voce),
     usciteEff: r2(variabili + fisseMese.filter((f) => f.pagata).reduce((a, f) => a + f.importo, 0) + progr.filter((x) => x.stato === 'Fatta').reduce((a, x) => a + x.importo, 0)),
     stime: stime.map(({ id, voce, importo, stato }) => ({ id, voce, importo, stato })), stimeTot, stimeAttese,

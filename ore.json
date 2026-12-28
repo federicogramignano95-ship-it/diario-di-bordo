@@ -1,10 +1,5 @@
 {
   "chiavi": {
-    "fv": {
-      "nome": "FedeVault",
-      "col": "#9b6cf0",
-      "target": null
-    },
     "11ae3aad-a8e0-8014-9a1d-e72b47cf0275": {
       "nome": "Tesi",
       "col": "#3d86f7",
@@ -14,54 +9,6 @@
   "settimane": [
     {
       "etichetta": "Questa",
-      "periodo": "21 dic – 27 dic",
-      "giorni": [
-        {
-          "g": "lun",
-          "parti": {
-            "fv": 2
-          }
-        },
-        {
-          "g": "mar",
-          "parti": {}
-        },
-        {
-          "g": "mer",
-          "parti": {}
-        },
-        {
-          "g": "gio",
-          "parti": {}
-        },
-        {
-          "g": "ven",
-          "parti": {}
-        },
-        {
-          "g": "sab",
-          "parti": {}
-        },
-        {
-          "g": "dom",
-          "parti": {}
-        }
-      ],
-      "righe": [
-        {
-          "k": "11ae3aad-a8e0-8014-9a1d-e72b47cf0275",
-          "fatte": 0,
-          "pianificate": 0
-        },
-        {
-          "k": "fv",
-          "fatte": 2,
-          "pianificate": 2
-        }
-      ]
-    },
-    {
-      "etichetta": "Prossima",
       "periodo": "28 dic – 3 gen",
       "giorni": [
         {
@@ -98,9 +45,45 @@
           "k": "11ae3aad-a8e0-8014-9a1d-e72b47cf0275",
           "fatte": 0,
           "pianificate": 0
+        }
+      ]
+    },
+    {
+      "etichetta": "Prossima",
+      "periodo": "4 gen – 10 gen",
+      "giorni": [
+        {
+          "g": "lun",
+          "parti": {}
         },
         {
-          "k": "fv",
+          "g": "mar",
+          "parti": {}
+        },
+        {
+          "g": "mer",
+          "parti": {}
+        },
+        {
+          "g": "gio",
+          "parti": {}
+        },
+        {
+          "g": "ven",
+          "parti": {}
+        },
+        {
+          "g": "sab",
+          "parti": {}
+        },
+        {
+          "g": "dom",
+          "parti": {}
+        }
+      ],
+      "righe": [
+        {
+          "k": "11ae3aad-a8e0-8014-9a1d-e72b47cf0275",
           "fatte": 0,
           "pianificate": 0
         }

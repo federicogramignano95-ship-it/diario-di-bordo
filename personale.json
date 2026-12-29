@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-29T06:16:53.669Z",
+ "aggiornato": "2026-12-29T07:40:54.841Z",
  "vision": [
   {
    "id": "435e3aada8e0814baee2e8507633bbcc",
@@ -124,6 +124,22 @@
     "img": "https://megaphone-images.spotifycdn.com/podcasts/b42336f0-fd6a-11f1-9c1b-0b656d23cec2/image/dae1602a4777fdd79ceffa13f38e2bd0.jpg?max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress",
     "fonte": "Made IT",
     "tipo": "Podcast"
+   },
+   {
+    "titolo": "Perché trattiamo il nostro io futuro come uno sconosciuto",
+    "link": "https://www.youtube.com/shorts/0FRBmUw_sCI",
+    "data": "2026-12-28",
+    "img": "https://i1.ytimg.com/vi/0FRBmUw_sCI/hqdefault.jpg",
+    "fonte": "EfficaceMente",
+    "tipo": "Video"
+   },
+   {
+    "titolo": "Come non prendere le critiche sul personale",
+    "link": "https://www.youtube.com/shorts/rkK0JwtYNsY",
+    "data": "2026-12-27",
+    "img": "https://i3.ytimg.com/vi/rkK0JwtYNsY/hqdefault.jpg",
+    "fonte": "EfficaceMente",
+    "tipo": "Video"
    },
    {
     "titolo": "Bocciata due volte, mamma a 21 anni, oggi imprenditrice milionaria la storia di Alessia Rossini",

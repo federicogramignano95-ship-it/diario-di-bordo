@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-29T07:40:54.841Z",
+ "aggiornato": "2026-12-29T17:05:39.645Z",
  "vision": [
   {
    "id": "435e3aada8e0814baee2e8507633bbcc",
@@ -118,6 +118,14 @@
   "pratica": null,
   "articoli": [
    {
+    "titolo": "Smetti di negoziare con te stesso",
+    "link": "https://www.youtube.com/shorts/ktWARNTvedg",
+    "data": "2026-12-29",
+    "img": "https://i4.ytimg.com/vi/ktWARNTvedg/hqdefault.jpg",
+    "fonte": "EfficaceMente",
+    "tipo": "Video"
+   },
+   {
     "titolo": "Da founder tech ai rally nel deserto: come trasformare una passione in un business con Carlo Avati, Founder ChiefCups",
     "link": "https://traffic.megaphone.fm/MIPL1969486672.mp3",
     "data": "2026-12-29",
@@ -130,14 +138,6 @@
     "link": "https://www.youtube.com/shorts/0FRBmUw_sCI",
     "data": "2026-12-28",
     "img": "https://i1.ytimg.com/vi/0FRBmUw_sCI/hqdefault.jpg",
-    "fonte": "EfficaceMente",
-    "tipo": "Video"
-   },
-   {
-    "titolo": "Come non prendere le critiche sul personale",
-    "link": "https://www.youtube.com/shorts/rkK0JwtYNsY",
-    "data": "2026-12-27",
-    "img": "https://i3.ytimg.com/vi/rkK0JwtYNsY/hqdefault.jpg",
     "fonte": "EfficaceMente",
     "tipo": "Video"
    },

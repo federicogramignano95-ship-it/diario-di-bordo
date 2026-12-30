@@ -45,7 +45,13 @@ D.link_entrata = D.link_uscita = 'https://www.notion.so/42ae3aada8e08117b979d8ab
 
 // ---------- Movimenti del portafoglio FedeVault ----------
 try {
-  const mov = (await query(MOVIMENTI, { filter: { property: 'Portafoglio', relation: { contains: PORTAFOGLIO_FV } } }))
+  // FedeVault = portafoglio FedeVault, oppure categoria Vinted / Costi e spedizioni / Commissioni, oppure Conto Vinted
+  // (così contano anche i movimenti creati dai comandi dell'iPhone, che non compilano portafoglio e linea). Giroconti esclusi.
+  const CAT_FV = ['42ce3aad-a8e0-811c-9cfc-f14afe1f1efd', '42ce3aad-a8e0-8181-88db-f7bbccd1056e', '42ce3aad-a8e0-8180-94e8-e6251b6a65de'];
+  const GIRO = '42ce3aada8e081d19c47c7d4e4b2465b';
+  const mov = (await query(MOVIMENTI, { filter: { or: [{ property: 'Portafoglio', relation: { contains: PORTAFOGLIO_FV } },
+      ...CAT_FV.map((c) => ({ property: 'Categoria', relation: { contains: c } })), { property: 'Conto', relation: { contains: '42fe3aada8e08114b6abc5297dd0d768' } }] } }))
+    .filter((p) => !rel(p.properties['Categoria']).includes(GIRO))
     .map((p) => ({ d: data(p.properties['Data']), t: sel(p.properties['Tipo']), n: testo(p.properties['Descrizione']),
       v: num(p.properties['Importo']) || 0, l: sel(p.properties['Linea']) || 'Reselling Vinted', s: sel(p.properties['Stato']),
       pr: rel(p.properties['Prodotto digitale'])[0] || null, pf: rel(p.properties['Piattaforma vendita'])[0] || null }))

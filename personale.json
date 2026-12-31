@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-30T17:22:53.489Z",
+ "aggiornato": "2026-12-31T05:43:05.728Z",
  "vision": [
   {
    "id": "435e3aada8e0814baee2e8507633bbcc",
@@ -117,22 +117,6 @@
  "crescita": {
   "pratica": null,
   "articoli": [
-   {
-    "titolo": "Perché la tua vita non cambierà a mezzanotte del 31 dicembre",
-    "link": "https://www.youtube.com/shorts/vPnbPv_6GfU",
-    "data": "2026-12-30",
-    "img": "https://i3.ytimg.com/vi/vPnbPv_6GfU/hqdefault.jpg",
-    "fonte": "EfficaceMente",
-    "tipo": "Video"
-   },
-   {
-    "titolo": "Smetti di negoziare con te stesso",
-    "link": "https://www.youtube.com/shorts/ktWARNTvedg",
-    "data": "2026-12-29",
-    "img": "https://i4.ytimg.com/vi/ktWARNTvedg/hqdefault.jpg",
-    "fonte": "EfficaceMente",
-    "tipo": "Video"
-   },
    {
     "titolo": "Da founder tech ai rally nel deserto: come trasformare una passione in un business con Carlo Avati, Founder ChiefCups",
     "link": "https://traffic.megaphone.fm/MIPL1969486672.mp3",
@@ -727,14 +711,6 @@
  },
  "link_obiettivi": "https://www.notion.so/42ae3aada8e0812fb7fddcec6b3ae200",
  "salute": [
-  {
-   "t": "Attività fisica",
-   "d": "2026-12-23",
-   "h": "17:00",
-   "f": "18:00",
-   "fatta": false,
-   "note": null
-  },
   {
    "t": "Attività fisica",
    "d": "2026-12-25",

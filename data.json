@@ -1,5 +1,5 @@
 {
-  "data": "2027-01-01",
+  "data": "2027-01-02",
   "giornata": {
     "umore": null,
     "energia": null,
@@ -12,19 +12,7 @@
       "fine": "09:30",
       "nome": "Morning routine",
       "tipo": "Personale"
-    },
-    {
-      "inizio": "17:00",
-      "fine": "18:00",
-      "nome": "Attività fisica",
-      "tipo": "Salute"
-    },
-    {
-      "inizio": "18:30",
-      "fine": "20:00",
-      "nome": "Live Breaking Italy",
-      "tipo": "Personale"
     }
   ],
-  "aggiornato": "06:47"
+  "aggiornato": "00:09"
 }

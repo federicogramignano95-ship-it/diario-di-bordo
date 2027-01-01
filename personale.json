@@ -1,5 +1,5 @@
 {
- "aggiornato": "2027-01-01T05:47:41.654Z",
+ "aggiornato": "2027-01-01T08:43:32.791Z",
  "vision": [
   {
    "id": "435e3aada8e0814baee2e8507633bbcc",
@@ -117,6 +117,22 @@
  "crescita": {
   "pratica": null,
   "articoli": [
+   {
+    "titolo": "Ho pubblicato 66 video in 66 giorni: ecco cosa ho imparato",
+    "link": "https://www.youtube.com/shorts/ZMi5UMp2ehA",
+    "data": "2026-12-31",
+    "img": "https://i3.ytimg.com/vi/ZMi5UMp2ehA/hqdefault.jpg",
+    "fonte": "EfficaceMente",
+    "tipo": "Video"
+   },
+   {
+    "titolo": "Se lavori tanto e non ottieni risultati, non è colpa tua. Ecco cosa devi fare.",
+    "link": "https://www.youtube.com/watch?v=-314RuwLCJI",
+    "data": "2026-12-31",
+    "img": "https://i2.ytimg.com/vi/-314RuwLCJI/hqdefault.jpg",
+    "fonte": "EfficaceMente",
+    "tipo": "Video"
+   },
    {
     "titolo": "Da founder tech ai rally nel deserto: come trasformare una passione in un business con Carlo Avati, Founder ChiefCups",
     "link": "https://traffic.megaphone.fm/MIPL1969486672.mp3",
